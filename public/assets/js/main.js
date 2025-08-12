@@ -250,7 +250,8 @@
         gallery: {
             enabled: !0
         }
-    }), t(".popup-video").magnificPopup({
+    }), 
+    t(".popup-video").magnificPopup({
         type: "iframe",
         mainClass: "mfp-zoom-in"
     }), t(".popup-content").magnificPopup({

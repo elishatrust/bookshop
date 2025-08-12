@@ -72,10 +72,11 @@
   position: absolute;
   bottom: 120%;
   left: 0;
-  width: 400px;
+  width: 350px;
+  text-align: start;
   opacity: 0;
   transition: opacity 0.3s;
-  font-size: 16px;
+  font-size: 15px;
   z-index: 1000;
 }
 .read-more:hover .tooltip {
@@ -130,7 +131,7 @@
 
 
 
-.gallery {
+/* .gallery {
   overflow: hidden;
 }
 
@@ -174,5 +175,4 @@
     transition: none;
   }
 }
-
-
+ */

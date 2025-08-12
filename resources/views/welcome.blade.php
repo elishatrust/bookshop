@@ -6,16 +6,13 @@
     <title>{{ config('app.name') . ' | ' . str_replace('_', '-', app()->getLocale()) }}</title>
     <meta name="description" content="{{ config('app.name') }} is a faith-based organization dedicated to spiritual growth, community development, and Christ-centered outreach. Founded on the principles of love, service, and biblical truth, the ministry has grown into a vibrant community of believers committed to making a difference in people’s lives.">
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
-    <link rel="icon" href="{{ url('assets/img/icon/favicon.jpg') }}">
-    <link rel="stylesheet" href="{{ url('assets/css/all.min.css') }}">
+    <link href="{{ url('assets/img/icon/favicon.jpg') }}" rel="icon">
+    <link href="{{ url('assets/css/all.min.css') }}" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url('assets/css/app.min.css') }}">
-    <link rel="stylesheet" href="{{ url('assets/css/fontawesome.min.css') }}">
-    <link rel="stylesheet" href="{{ url('assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ url('assets/css/style2.css') }}">
-
-    {{-- <link rel="stylesheet" href="{{ url('assets/css/owl.css') }}"> --}}
-    {{-- <link rel="stylesheet" href="{{ url('assets/css/lightbox.css') }}"> --}}
+    <link href="{{ url('assets/css/app.min.css') }}" rel="stylesheet">
+    <link href="{{ url('assets/css/fontawesome.min.css') }}" rel="stylesheet">
+    <link href="{{ url('assets/css/style.css') }}" rel="stylesheet">
+    <link href="{{ url('assets/css/style2.css') }}" rel="stylesheet">
 
 <style>
     .buy-btn {
@@ -34,7 +31,7 @@
       background-color: #1ebe5d;
     }
 
-    /*====== Team  ======*/
+/*====== Team  ======*/
 #team .card {
     border: none;
     background: #ffffff;
@@ -110,10 +107,6 @@
     transform-style: preserve-3d;
 }
 
-.frontside .card,
-.backside .card {
-    max-height: 300px;
-}
 
 
 .frontside .card .card-body img {
@@ -156,7 +149,7 @@ height:40px;
 
 </head>
 
-<body class="bg-black2">
+<body class="bg-black">
 
 <div class="th-menu-wrapper">
     <div class="th-menu-area text-center"><button class="th-menu-toggle"><i class="fal fa-times"></i></button>
@@ -231,7 +224,7 @@ height:40px;
             <h2 class="hero-title">
                 <span class="title1 text-white">@lang('messages.about_title')</span>
             </h2>
-            <p class="hero-text text-white">@lang('messages.about_commitment_one')</p>    
+            <p class="hero-text text-white" style="line-height:1.30;">@lang('messages.about_commitment_one')</p>    
             <div class="btn-group">
                 <a href="#contacts" class="th-btn style-radius">@lang('messages.contact')</a> 
                 <a href="#services" class="th-btn style-border style-radius">@lang('messages.service')</a>
@@ -416,7 +409,8 @@ height:40px;
     </div>
 </section>
 
-{{-- <section class="container row g-4">
+{{--  WHATSAPP
+<section class="container row g-4">
     <div class="col-lg-4 product-card">
       <img src="assets/img/docs/book1.png" alt="Ballast">
       <div class="product-info">
@@ -430,7 +424,8 @@ height:40px;
         Buy via WhatsApp
       </a>
     </div>
-</section> --}}
+</section>
+--}}
 
 <section id="resources" class="why-sec2 resources text-center background-image space" data-overlay="black" data-opacity="9" style="background-image: url(assets/img/project/holy_bible.jpg);">
     <div class="container z-index-common">
@@ -577,14 +572,8 @@ height:40px;
     </div>
 </section>
 
-<div class="container-xxl py-5" id="team">
+{{-- <div class="container-xxl py-5" id="team">
     <div class="container py-3">
-        <div class="row g-5 align-items-end">
-            <div class="col-lg-12 col-sm-12 text-center">
-                <p style="color: #f1671e;" class="text-uppercase"><span class="text-primary me-2">#</span>Team</p>
-                <h1 class="display-5123 h2 mb-5">Key Executives and Founders</h1>
-            </div>
-        </div>
         <div class="row">
             <div class="col-lg-3 col-md-6 col-sm-12 li-item">
                 <div class="image-flip" ontouchstart="this.classList.toggle('hover');">
@@ -610,176 +599,6 @@ height:40px;
                                 <p class="card-text fs16 text-dark lh22">
                                     Mchembe focuses on enhancing agricultural practices that benefit both the environment and the farmers. His leadership aims to drive growth, improve productivity, and create lasting positive change within the industry.
                                 </p>
-                                <ul class="list-inline pastor-social">
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Facebook" target="_blank" href="#">
-                                            <i class="fab fa-facebook-f"></i>
-                                        </a>
-                                    </li>
-                                                                        
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Instagram" target="_blank" href="#">
-                                            <i class="fab fa-instagram"></i>
-                                        </a>
-                                    </li>
-                                                                        
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Linkedin" target="_blank" href="#">
-                                            <i class="fab fa-linkedin-in"></i>
-                                        </a>
-                                    </li>	
-
-                                </ul>
-                            </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12 li-item">
-                <div class="image-flip" ontouchstart="this.classList.toggle('hover');">
-                    <div class="mainflip">
-                        <div class="frontside">
-                            <div class="card">
-                                <div class="card-body text-center">
-                                    <div align="center">
-                                        <img class="img-fluid" src="{{ asset('assets/frontend/img/img/avatar.png') }}" alt="Profile">
-                                    </div>
-                                    <h4 class="h4 mt-2 text-color">Masoud Sultan</h4>
-                                    <em>Founder & CEO</em>
-                                    <p class="card-text fs16 text-dark lh22">
-                                        The visionary founder and CEO of Darkland Company Limited, Salehe, has over 20 years of experience in agriculture and farming.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="backside">
-                            <div class="card">
-                            <div class="card-body text-center mt-4">
-                                <h4><a href="#" class="h4 mt-2 link-color" title="Masoud Sultan">Masoud Sultan</a></h4>
-                                <p class="card-text fs16 text-dark lh22">
-                                    He is dedicated to creating sustainable and profitable farming systems that improve the livelihoods of farmers and contribute to the agricultural sector's overall growth.
-                                </p>
-                                <ul class="list-inline pastor-social">
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Facebook" target="_blank" href="#">
-                                            <i class="fab fa-facebook-f"></i>
-                                        </a>
-                                    </li>
-                                                                        
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Instagram" target="_blank" href="#">
-                                            <i class="fab fa-instagram"></i>
-                                        </a>
-                                    </li>
-                                                                        
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Linkedin" target="_blank" href="#">
-                                            <i class="fab fa-linkedin-in"></i>
-                                        </a>
-                                    </li>	
-
-                                </ul>
-                            </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12 li-item">
-                <div class="image-flip" ontouchstart="this.classList.toggle('hover');">
-                    <div class="mainflip">
-                        <div class="frontside">
-                            <div class="card">
-                                <div class="card-body text-center">
-                                    <div align="center">
-                                        <img class="img-fluid" src="{{ asset('assets/frontend/img/img/avatar.png') }}" alt="Profile">
-                                    </div>
-                                    <h4 class="h4 mt-2 text-color">Mhoja Chalula</h4>
-                                    <em>Chief Operations Officer</em>
-                                    <p class="card-text fs16 text-dark lh22">
-                                        Is responsible for overseeing the day-to-day operations of the company, ensuring that all services are delivered to the highest standards. 
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="backside">
-                            <div class="card">
-                            <div class="card-body text-center mt-4">
-                                <h4><a href="#" class="h4 mt-2 link-color" title="Mhoja Chalula">Mhoja Chalula</a></h4>
-                                <p class="card-text fs16 text-dark lh22">
-                                    With extensive experience in farm management and agricultural supply chains, Chalula plays a crucial role in driving operational excellence and efficiency.
-                                </p>
-                                <ul class="list-inline pastor-social">
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Facebook" target="_blank" href="#">
-                                            <i class="fab fa-facebook-f"></i>
-                                        </a>
-                                    </li>
-                                                                        
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Instagram" target="_blank" href="#">
-                                            <i class="fab fa-instagram"></i>
-                                        </a>
-                                    </li>
-                                                                        
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Linkedin" target="_blank" href="#">
-                                            <i class="fab fa-linkedin-in"></i>
-                                        </a>
-                                    </li>	
-
-                                </ul>
-                            </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12 li-item">
-                <div class="image-flip" ontouchstart="this.classList.toggle('hover');">
-                    <div class="mainflip">
-                        <div class="frontside">
-                            <div class="card">
-                                <div class="card-body text-center">
-                                    <div align="center">
-                                        <img class="img-fluid" src="{{ asset('assets/frontend/img/img/avatar.png') }}" alt="Profile">
-                                    </div>
-                                    <h4 class="h4 mt-2 text-color">Beatrice Moris JOAN</h4>
-                                    <em>Chief Financial Officer</em>
-                                    <p class="card-text fs16 text-dark lh22">
-                                        Manages the financial health of Darkland Company Limited, ensuring strategic investments and sustainable growth. 
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="backside">
-                            <div class="card">
-                            <div class="card-body text-center mt-4">
-                                <h4><a href="#" class="h4 mt-2 link-color" title="Beatrice Moris JOAN">Beatrice Moris JOAN</a></h4>
-                                <p class="card-text fs16 text-dark lh22">
-                                    She has a solid background in corporate finance and risk management and plays a key role in guiding the company's long-term financial strategy.
-                                </p>
-                                <ul class="list-inline pastor-social">
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Facebook" target="_blank" href="#">
-                                            <i class="fab fa-facebook-f"></i>
-                                        </a>
-                                    </li>
-                                                                        
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Instagram" target="_blank" href="#">
-                                            <i class="fab fa-instagram"></i>
-                                        </a>
-                                    </li>
-                                                                        
-                                    <li class="list-inline-item">
-                                        <a class="social-icon text-xs-center" title="Linkedin" target="_blank" href="#">
-                                            <i class="fab fa-linkedin-in"></i>
-                                        </a>
-                                    </li>	
-
-                                </ul>
                             </div>
                             </div>
                         </div>
@@ -788,244 +607,7 @@ height:40px;
             </div>
         </div>	   
     </div>
-</div>
-
-
-<div class="container">
-    <div class="row">
-       
-                           <div class="col-lg-3 col-md-4 col-sm-6 li-item" style="">
-           <div class="image-flip" ontouchstart="this.classList.toggle('hover');">
-               <div class="mainflip">
-                   <div class="frontside">
-                       <div class="card">
-                           <div class="card-body text-center">
-                               <div align="center">
-                                                                           <img class=" img-fluid" src="public/storage/pastors/1571303999.jpg" alt="1571303999.jpg">
-                                                                           </div>
-                               <h4 class="h4 mt-2 text-color">Oliver</h4>
-                               <p class="card-text fs16 text-dark lh22">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam</p>
-                               </div>
-                       </div>
-                   </div>
-                   <div class="backside">
-                       <div class="card">
-                           <div class="card-body text-center mt-4">
-                               <h4><a href="pastor/8/Oliver.html" class="h4 mt-2 link-color" title="Oliver">Oliver</a></h4>
-                               <p class="card-text fs16 text-dark lh22">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam</p>
-                               <ul class="list-inline pastor-social">
-                                                                               <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://facebook.com/">
-                                           <i class="fa fa-facebook"></i>
-                                       </a>
-                                   </li>
-                                                                                
-                                   <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://twitter.com/">
-                                           <i class="fa fa-twitter"></i>
-                                       </a>
-                                   </li>
-                                                                               
-                                   <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://google.com/">
-                                           <i class="fa fa-google-plus"></i>
-                                       </a>
-                                   </li>
-                                
-                                   
-                               </ul>
-                           </div>
-                           <div align="center" class="pb-2 mb-3"><a href="pastor/8/Oliver.html" class="button rounded" title="Oliver"> View More</a></div>
-                       </div>
-                   </div>
-               </div>
-           </div>
-       </div>
-                           <div class="col-lg-3 col-md-4 col-sm-6 li-item" style="">
-           <div class="image-flip" ontouchstart="this.classList.toggle('hover');">
-               <div class="mainflip">
-                   <div class="frontside">
-                       <div class="card">
-                           <div class="card-body text-center">
-                               <div align="center">
-                                                                           <img class=" img-fluid" src="public/storage/pastors/1571303861.jpg" alt="1571303861.jpg">
-                                                                           </div>
-                               <h4 class="h4 mt-2 text-color">Elijah</h4>
-                               <p class="card-text fs16 text-dark lh22">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam</p>
-                               </div>
-                       </div>
-                   </div>
-                   <div class="backside">
-                       <div class="card">
-                           <div class="card-body text-center mt-4">
-                               <h4><a href="pastor/7/Elijah.html" class="h4 mt-2 link-color" title="Elijah">Elijah</a></h4>
-                               <p class="card-text fs16 text-dark lh22">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam</p>
-                               <ul class="list-inline pastor-social">
-                                                                               <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://facebook.com/">
-                                           <i class="fa fa-facebook"></i>
-                                       </a>
-                                   </li>
-                                                                                                                           
-                                   <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://google.com/">
-                                           <i class="fa fa-google-plus"></i>
-                                       </a>
-                                   </li>
-                                
-                                   
-                               </ul>
-                           </div>
-                           <div align="center" class="pb-2 mb-3"><a href="pastor/7/Elijah.html" class="button rounded" title="Elijah"> View More</a></div>
-                       </div>
-                   </div>
-               </div>
-           </div>
-       </div>
-                           <div class="col-lg-3 col-md-4 col-sm-6 li-item" style="">
-           <div class="image-flip" ontouchstart="this.classList.toggle('hover');">
-               <div class="mainflip">
-                   <div class="frontside">
-                       <div class="card">
-                           <div class="card-body text-center">
-                               <div align="center">
-                                                                           <img class=" img-fluid" src="public/storage/pastors/1571303757.jpg" alt="1571303757.jpeg">
-                                                                           </div>
-                               <h4 class="h4 mt-2 text-color">Lucas</h4>
-                               <p class="card-text fs16 text-dark lh22">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam</p>
-                               </div>
-                       </div>
-                   </div>
-                   <div class="backside">
-                       <div class="card">
-                           <div class="card-body text-center mt-4">
-                               <h4><a href="pastor/6/Lucas.html" class="h4 mt-2 link-color" title="Lucas">Lucas</a></h4>
-                               <p class="card-text fs16 text-dark lh22">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam</p>
-                               <ul class="list-inline pastor-social">
-                                                                               <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://facebook.com/">
-                                           <i class="fa fa-facebook"></i>
-                                       </a>
-                                   </li>
-                                                                                
-                                   <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://twitter.com/">
-                                           <i class="fa fa-twitter"></i>
-                                       </a>
-                                   </li>
-                                                                            
-                                   
-                               </ul>
-                           </div>
-                           <div align="center" class="pb-2 mb-3"><a href="pastor/6/Lucas.html" class="button rounded" title="Lucas"> View More</a></div>
-                       </div>
-                   </div>
-               </div>
-           </div>
-       </div>
-                           <div class="col-lg-3 col-md-4 col-sm-6 li-item" style="">
-           <div class="image-flip" ontouchstart="this.classList.toggle('hover');">
-               <div class="mainflip">
-                   <div class="frontside">
-                       <div class="card">
-                           <div class="card-body text-center">
-                               <div align="center">
-                                                                           <img class=" img-fluid" src="public/storage/pastors/1571303485.jpg" alt="1571303485.jpg">
-                                                                           </div>
-                               <h4 class="h4 mt-2 text-color">Benjamin</h4>
-                               <p class="card-text fs16 text-dark lh22">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam</p>
-                               </div>
-                       </div>
-                   </div>
-                   <div class="backside">
-                       <div class="card">
-                           <div class="card-body text-center mt-4">
-                               <h4><a href="pastor/5/Benjamin.html" class="h4 mt-2 link-color" title="Benjamin">Benjamin</a></h4>
-                               <p class="card-text fs16 text-dark lh22">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam</p>
-                               <ul class="list-inline pastor-social">
-                                                                               <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://facebook.com/">
-                                           <i class="fa fa-facebook"></i>
-                                       </a>
-                                   </li>
-                                                                                
-                                   <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://twitter.com/">
-                                           <i class="fa fa-twitter"></i>
-                                       </a>
-                                   </li>
-                                                                               
-                                   <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://google.com/">
-                                           <i class="fa fa-google-plus"></i>
-                                       </a>
-                                   </li>
-                                
-                                   
-                               </ul>
-                           </div>
-                           <div align="center" class="pb-2 mb-3"><a href="pastor/5/Benjamin.html" class="button rounded" title="Benjamin"> View More</a></div>
-                       </div>
-                   </div>
-               </div>
-           </div>
-       </div>
-                           <div class="col-lg-3 col-md-4 col-sm-6 li-item" style="">
-           <div class="image-flip" ontouchstart="this.classList.toggle('hover');">
-               <div class="mainflip">
-                   <div class="frontside">
-                       <div class="card">
-                           <div class="card-body text-center">
-                               <div align="center">
-                                    <img class=" img-fluid" src="public/storage/pastors/1571294847.jpg" alt="1571294847.jpg">
-                                </div>
-                               <h4 class="h4 mt-2 text-color">William</h4>
-                               <p class="card-text fs16 text-dark lh22">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
-                            </div>
-                       </div>
-                   </div>
-                   <div class="backside">
-                       <div class="card">
-                           <div class="card-body text-center mt-4">
-                               <h4><a href="pastor/3/William.html" class="h4 mt-2 link-color" title="William">William</a></h4>
-                               <p class="card-text fs16 text-dark lh22">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
-                               <ul class="list-inline pastor-social">
-                                    <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://facebook.com/">
-                                           <i class="fa fa-facebook"></i>
-                                       </a>
-                                   </li>                                        
-                                   <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://twitter.com/">
-                                           <i class="fa fa-twitter"></i>
-                                       </a>
-                                   </li>                                    
-                                   
-                                   <li class="list-inline-item">
-                                       <a class="social-icon text-xs-center" target="_blank" href="https://youtube.com/">
-                                           <i class="fa fa-youtube"></i>
-                                       </a>
-                                   </li>
-                                   
-                               </ul>
-                           </div>
-                           <div align="center" class="pb-2 mb-3"><a href="pastor/3/William.html" class="button rounded" title="William"> View More</a></div>
-                       </div>
-                   </div>
-               </div>
-           </div>
-       </div>
-               
-   </div>
-   <div class="row pt-5">
- <div class="col-xs-12 col-sm-12 col-md-12 text-center pt-5">
-   <div class="turn-page" id="pastor-pager" style="float: right; text-align: center;" data-pagecount="1"><div class="turn-num">5 Entries, 25 Entries Per Page</div><ul class="turn-ul"><li class="tz first">&lt;&lt;</li><li class="tz prev">&lt;</li><li class="on">1</li><li class="tz next">&gt;</li><li class="tz end">&gt;&gt;</li></ul></div>
-  </div>
- </div> 
-<div class="clear-fix"></div>
-   
-   
-</div>
+</div> --}}
 
 {{-- <div id="gallery" class="overflow-hidden123 space">
     <div class="container">
@@ -1252,9 +834,9 @@ height:40px;
     </div>
 </section>
 
-<section id="contacts" class="cta-area-1 text-xl-start text-center background-image" data-overlay="black" data-opacity="9" style="background-image: url('assets/img/project/meetings-bg.jpg');">
+<section id="contacts" class="cta-area-1 text-xl-start text-center background-image" data-overlay="black" data-opacity="8" style="background-image: url('assets/img/project/meetings-bg.jpg');">
     <div class="container z-index-common">
-        <div class="row">
+        <div class="row justify-content-center">
             <div class="col-lg-8 col-sm-12">
                 <div class="cta-wrap1 space">
                     <div class="title-area mb-0">
@@ -1287,7 +869,9 @@ height:40px;
             <div class="row">
                 <div class="col-lg-6">
                     <div class="info-box">
-                        <div class="info-box_icon"><i class="fas fa-phone"></i></div>
+                        <div class="info-box_icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
                         <div class="details">
                             <p class="info-box_title">@lang('messages.phone_title')</p>
                             <h4 class="info-box_link"><a href="tel:@lang('messages.phone_number')">@lang('messages.phone_number')</a></h4>
@@ -1296,7 +880,9 @@ height:40px;
                 </div>
                 <div class="col-lg-6">
                     <div class="info-box style-right mt-lg-0 mt-4">
-                        <div class="info-box_icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-box_icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
                         <div class="details">
                             <p class="info-box_title">@lang('messages.email_title')</p>
                             <h4 class="info-box_link"><a href="mailto:@lang('messages.email_mail')">@lang('messages.email_mail')</a></h4>
@@ -1308,7 +894,7 @@ height:40px;
     </div>
 </div>
 
-<footer class="footer-wrapper footer-layout2 background-image" style="background-image: url('assets/img/slideshow/prayer.jpg.');">
+<footer class="footer-wrapper footer-layout2 background-image" data-overlay="black" data-opacity="8" style="background-image: url('assets/img/slideshow/prayer.jpg');">
     <div class="widget-area">
         <div class="container">
             <div class="row justify-content-between">
@@ -1344,13 +930,13 @@ height:40px;
                         <h3 class="widget_title">@lang('messages.service')</h3>
                         <div class="menu-all-pages-container">
                             <ul class="menu">
-                                <li><a href="#service">@lang('messages.service_one')</a></li>
-                                <li><a href="#service">@lang('messages.service_two')</a></li>
-                                <li><a href="#service">@lang('messages.service_three')</a></li>
-                                <li><a href="#service">@lang('messages.service_four')</a></li>
-                                <li><a href="#service">@lang('messages.service_five')</a></li>
-                                <li><a href="#service">@lang('messages.service_six')</a></li>
-                                <li><a href="#service">@lang('messages.service_seven')</a></li>
+                                <li><a href="#services">@lang('messages.service_one')</a></li>
+                                <li><a href="#services">@lang('messages.service_two')</a></li>
+                                <li><a href="#services">@lang('messages.service_three')</a></li>
+                                <li><a href="#services">@lang('messages.service_four')</a></li>
+                                <li><a href="#services">@lang('messages.service_five')</a></li>
+                                <li><a href="#services">@lang('messages.service_six')</a></li>
+                                <li><a href="#services">@lang('messages.service_seven')</a></li>
                             </ul>
                         </div>
                     </div>
