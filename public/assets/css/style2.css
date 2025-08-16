@@ -1,8 +1,8 @@
 .lang a{
-    color: white;
+    color: #fff;
 }
 .switch-lang a:hover{
-    color:brown;
+    color:#0092B2;
 }
 .switch-lang .active {
     font-weight: bold;
@@ -18,15 +18,15 @@
 
 .home {
     width: 100%;
-    min-height: 80vh;
+    min-height: 90vh;
     position: relative;
     display: flex;
     align-items: center;
-    background-image: url('../img/slideshow/prayer.jpg');
+    background-image: url('../img/slideshow/bg-img-4.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: scroll;
-    opacity: 1;
+    opacity: 0.7;
     margin: 0;
     padding: 0;
     
@@ -64,9 +64,11 @@
 }
 .tooltip {
   visibility: hidden;
-  background: #333;
-  color: #fff;
-  text-align: left;
+  background: #0092B2;
+  color: #000;
+  text-align: justify-all;
+  border: 2px solid #000;
+  font-weight: 500;
   padding: 10px;
   border-radius: 6px;
   position: absolute;
@@ -76,8 +78,8 @@
   text-align: start;
   opacity: 0;
   transition: opacity 0.3s;
-  font-size: 15px;
-  z-index: 1000;
+  font-size: 17px;
+  z-index: 99999;
 }
 .read-more:hover .tooltip {
   visibility: visible;
@@ -128,51 +130,132 @@
   100% { opacity: 0; }
 }
 /* ----- ------ */
-
-
-
-/* .gallery {
-  overflow: hidden;
-}
-
-.gallery .swiper-wrapper {
-  height: auto;
-}
-
-.gallery .swiper-pagination {
-  margin-top: 20px;
-  position: relative;
-}
-
-.gallery .swiper-pagination .swiper-pagination-bullet {
-  background-color: color-mix(in srgb, var(--default-color), transparent 85%);
-  border: 0;
-  width: 12px;
-  height: 12px;
-  opacity: 1;
-}
-
-.gallery .swiper-pagination .swiper-pagination-bullet-active {
-  background-color: var(--accent-color);
-  opacity: 1;
-}
-
-.gallery .swiper-slide-active {
+.buy-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: #25D366;
+  cursor: pointer;
+  color: white;
   text-align: center;
+  border-radius: 0 0 12px 12px;
+  transition: background 0.3s;
 }
 
-@media (min-width: 992px) {
-  .gallery .swiper-wrapper {
-    padding: 40px 0;
-  }
-
-  .gallery .swiper-slide-active {
-    background: var(--background-color);
-    border: 6px solid var(--accent-color);
-    padding: 4px;
-    z-index: 1;
-    transform: scale(1.2);
-    transition: none;
-  }
+.buy-btn:hover {
+  background-color: #1ebe5d;
 }
- */
+
+/*====== Team  ======*/
+#team .card {
+border: none;
+background: #ffffff;
+}
+
+.image-flip:hover .backside,
+.image-flip.hover .backside {
+-webkit-transform: rotateY(0deg);
+-moz-transform: rotateY(0deg);
+-o-transform: rotateY(0deg);
+-ms-transform: rotateY(0deg);
+transform: rotateY(0deg);
+border-radius: .25rem;
+}
+
+.image-flip:hover .frontside,
+.image-flip.hover .frontside {
+-webkit-transform: rotateY(180deg);
+-moz-transform: rotateY(180deg);
+-o-transform: rotateY(180deg);
+transform: rotateY(180deg);
+}
+.mainflip {
+-webkit-transition: 1s;
+-webkit-transform-style: preserve-3d;
+-ms-transition: 1s;
+-moz-transition: 1s;
+-moz-transform: perspective(1000px);
+-moz-transform-style: preserve-3d;
+-ms-transform-style: preserve-3d;
+transition: 1s;
+transform-style: preserve-3d;
+position: relative;
+}
+.frontside {
+position: relative;
+-webkit-transform: rotateY(0deg);
+-ms-transform: rotateY(0deg);
+z-index: 2;
+margin-bottom: 30px;
+}
+
+.backside {
+position: absolute;
+top: 0;
+left: 0;
+background: white;
+-webkit-transform: rotateY(-180deg);
+-moz-transform: rotateY(-180deg);
+-o-transform: rotateY(-180deg);
+-ms-transform: rotateY(-180deg);
+transform: rotateY(-180deg);
+-webkit-box-shadow: 5px 7px 9px -4px rgb(158, 158, 158);
+-moz-box-shadow: 5px 7px 9px -4px rgb(158, 158, 158);
+box-shadow: 5px 7px 9px -4px rgb(158, 158, 158);
+}
+
+.frontside,
+.backside {
+-webkit-backface-visibility: hidden;
+-moz-backface-visibility: hidden;
+-ms-backface-visibility: hidden;
+backface-visibility: hidden;
+-webkit-transition: 1s;
+-webkit-transform-style: preserve-3d;
+-moz-transition: 1s;
+-moz-transform-style: preserve-3d;
+-o-transition: 1s;
+-o-transform-style: preserve-3d;
+-ms-transition: 1s;
+-ms-transform-style: preserve-3d;
+transition: 1s;
+transform-style: preserve-3d;
+}
+
+
+
+.frontside .card .card-body img {
+width: 120px;
+height: 120px;
+border-radius: 50%;
+}
+.pastor-social li
+{
+margin-right:10px !important;
+}
+
+.pastor-social .fa
+{
+font-size:20px !important;
+}
+.pastor_image
+{
+height:350px;
+object-fit:cover;
+width:100%;
+}
+.pastor-desc
+{
+background:#EBEBEB;
+text-align:center;
+padding:10px;
+}
+.pastor-desc p
+{
+text-align:center;
+}
+.pastor-desc img
+{
+width:40px;
+height:40px;
+}

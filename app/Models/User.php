@@ -17,10 +17,22 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    protected $table = 'users';
+    protected $primaryKey = 'id';
     protected $fillable = [
         'name',
+        'username',
         'email',
+        'phone',
         'password',
+        'location',
+        'role',
+        'status',
+        'archive',
+        'created_by',
+        'updated_by',
+        'created_at',
+        'updated_at'
     ];
 
     /**

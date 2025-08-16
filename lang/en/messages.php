@@ -25,13 +25,20 @@ return [
      'service' => 'Services',
      'service_title' => 'Ministry Services For You',
      'service_btn' => 'See All Services',
-     'service_one' => 'Worship Services',
-     'service_two' => 'Teaching Ministries',
-     'service_three' => 'Outreach Programs',
-     'service_four' => 'Counseling & Support',
-     'service_five' => 'Ministry Shop',
-     'service_six' => 'Special Programs',
-     'service_seven' => 'Youth & Children Ministry',
+     'service_1a' => 'Worship Services',
+     'service_1b' => 'Timetables, sermon series themes, and live stream access.',
+     'service_2a' => 'Teaching Ministries',
+     'service_2b' => 'Bible study materials, discipleship courses, and theological articles.',
+     'service_3a' => 'Outreach Programs',
+     'service_3b' => 'Information on evangelism activities, missions, charitable events, and volunteer sign-ups.',
+     'service_4a' => 'Counseling & Support',
+     'service_4b' => 'Online counseling request forms, spiritual guidance resources, and pastoral contact options.',
+     'service_5a' => 'Ministry Shop',
+     'service_5b' => 'A digital storefront where books, devotionals, branded merchandise, and music can be purchased or downloaded.',
+     'service_6a' => 'Special Seminars',
+     'service_6b' => 'Registration and updates on programs such as conferences, healing services, revivals, and leadership training sessions.',
+     'service_7a' => 'Youth & Children Ministry',
+     'service_7b' => 'Content tailored for younger audiences, including events, stories, and age-appropriate devotionals.',
      // Resources
      'resource' => 'Resources',
      'resource_hub' => 'Resources Hub',
@@ -46,6 +53,8 @@ return [
      // Portfolio
      'gallery' => 'Portfolio',
      'gallery_portfolio' => 'Our Portfolio Gallery',
+     // prayer_request
+     'prayer_request' => 'Prayer Request',
      // Contacts
      'contact' => 'Contacts',
      'phone_title' => 'Call Us Anytime:',
@@ -57,6 +66,7 @@ return [
      'contact_tag3' => 'on our exclusive discounts. ',
      'contact_tag4' => 'Shop now and enjoy unbeatable prices on your favorite products! ',
      'contact_tag5' => 'Contacts',
+     'staff' => 'Staff',
 
 
      // Footer

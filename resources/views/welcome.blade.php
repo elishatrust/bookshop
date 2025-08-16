@@ -14,148 +14,16 @@
     <link href="{{ url('assets/css/style.css') }}" rel="stylesheet">
     <link href="{{ url('assets/css/style2.css') }}" rel="stylesheet">
 
-<style>
-    .buy-btn {
-      display: block;
-      width: 100%;
-      padding: 10px;
-      background: #25D366;
-      cursor: pointer;
-      color: white;
-      text-align: center;
-      border-radius: 0 0 12px 12px;
-      transition: background 0.3s;
-    }
-
-    .buy-btn:hover {
-      background-color: #1ebe5d;
-    }
-
-/*====== Team  ======*/
-#team .card {
-    border: none;
-    background: #ffffff;
-}
-
-.image-flip:hover .backside,
-.image-flip.hover .backside {
-    -webkit-transform: rotateY(0deg);
-    -moz-transform: rotateY(0deg);
-    -o-transform: rotateY(0deg);
-    -ms-transform: rotateY(0deg);
-    transform: rotateY(0deg);
-    border-radius: .25rem;
-}
-
-.image-flip:hover .frontside,
-.image-flip.hover .frontside {
-    -webkit-transform: rotateY(180deg);
-    -moz-transform: rotateY(180deg);
-    -o-transform: rotateY(180deg);
-    transform: rotateY(180deg);
-}
-.mainflip {
-    -webkit-transition: 1s;
-    -webkit-transform-style: preserve-3d;
-    -ms-transition: 1s;
-    -moz-transition: 1s;
-    -moz-transform: perspective(1000px);
-    -moz-transform-style: preserve-3d;
-    -ms-transform-style: preserve-3d;
-    transition: 1s;
-    transform-style: preserve-3d;
-    position: relative;
-}
-.frontside {
-    position: relative;
-    -webkit-transform: rotateY(0deg);
-    -ms-transform: rotateY(0deg);
-    z-index: 2;
-    margin-bottom: 30px;
-}
-
-.backside {
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: white;
-    -webkit-transform: rotateY(-180deg);
-    -moz-transform: rotateY(-180deg);
-    -o-transform: rotateY(-180deg);
-    -ms-transform: rotateY(-180deg);
-    transform: rotateY(-180deg);
-    -webkit-box-shadow: 5px 7px 9px -4px rgb(158, 158, 158);
-    -moz-box-shadow: 5px 7px 9px -4px rgb(158, 158, 158);
-    box-shadow: 5px 7px 9px -4px rgb(158, 158, 158);
-}
-
-.frontside,
-.backside {
-    -webkit-backface-visibility: hidden;
-    -moz-backface-visibility: hidden;
-    -ms-backface-visibility: hidden;
-    backface-visibility: hidden;
-    -webkit-transition: 1s;
-    -webkit-transform-style: preserve-3d;
-    -moz-transition: 1s;
-    -moz-transform-style: preserve-3d;
-    -o-transition: 1s;
-    -o-transform-style: preserve-3d;
-    -ms-transition: 1s;
-    -ms-transform-style: preserve-3d;
-    transition: 1s;
-    transform-style: preserve-3d;
-}
-
-
-
-.frontside .card .card-body img {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-}
-.pastor-social li
-{
-margin-right:10px !important;
-}
-
-.pastor-social .fa
-{
-font-size:20px !important;
-}
-.pastor_image
-{
-height:350px;
-object-fit:cover;
-width:100%;
-}
-.pastor-desc
-{
-background:#EBEBEB;
-text-align:center;
-padding:10px;
-}
-.pastor-desc p
-{
-text-align:center;
-}
-.pastor-desc img
-{
-width:40px;
-height:40px;
-}
-
-</style>
 
 </head>
 
-<body class="bg-black">
+<body class="bg-black2">
 
 <div class="th-menu-wrapper">
     <div class="th-menu-area text-center"><button class="th-menu-toggle"><i class="fal fa-times"></i></button>
         <div class="mobile-logo">
             <a href="{{ url('/') }}">
-                <img src="{{ url('assets/img/icon/logo.png') }}" style123="width:120px" alt="@lang('messages.site_title')">
+                <img src="{{ url('assets/img/icon/logo-new.png') }}" style="width:250px" alt="@lang('messages.site_title')">
             </a>
         </div>
         <div class="th-mobile-menu">
@@ -166,6 +34,7 @@ height:40px;
                 <li><a href="#resources">@lang('messages.resource')</a></li>
                 <li><a href="#updates">@lang('messages.updates')</a></li>
                 <li><a href="#contacts">@lang('messages.contact')</a></li>
+                <li><a href="#prayer_requests" style="border: 1px solid#0092B2; padding:2px;">@lang('messages.prayer_request')</a></li>
             </ul>
         </div>
     </div>
@@ -179,7 +48,7 @@ height:40px;
                     <div class="col-auto">
                         <div class="header-logo">
                             <a href="{{ url('/') }}">
-                                <img src="{{ url('assets/img/icon/logo.png') }}" style123="width:120px;background:#fff;border-top-left-radius:50%;border-top-right-radius:50%;" alt="@lang('messages.site_title')">                                
+                                <img src="{{ url('assets/img/icon/logo-new.png') }}" style="width:250px;" alt="@lang('messages.site_title')">                                
                             </a>
                         </div>
                     </div>
@@ -192,22 +61,28 @@ height:40px;
                                 <li><a href="#resources">@lang('messages.resource')</a></li>
                                 <li><a href="#updates">@lang('messages.updates')</a></li>
                                 <li><a href="#contacts">@lang('messages.contact')</a></li>
+                                <li><a href="#prayer_requests" style="border: 1px solid#0092B2; padding:2px;">@lang('messages.prayer_request')</a></li>
                             </ul>
                         </nav>
                         <div class="header-button d-flex d-lg-none">
-                            <div class="switch-lang sideMenuInfo">
-                                <a href="{{ url('locale/en') }}" class="{{ app()->getLocale() == 'en' ? 'active' : '' }}">EN</a> | <a href="{{ url('locale/sw') }}" class="{{ app()->getLocale() == 'sw' ? 'active' : '' }}">SW</a>
-                            </div>
                             <button type="button" class="icon-btn th-menu-toggle"><i class="far fa-bars"></i></button>
-                         </div>
-                    </div>
-                    <div class="col-auto d-none d-xl-block">
-                        <div class="header-button">
+                        </div>
+                        {{-- <div class="header-button d-flex d-lg-none">
                             <div class="switch-lang sideMenuInfo">
                                 <a href="{{ url('locale/en') }}" class="{{ app()->getLocale() == 'en' ? 'active' : '' }}">EN</a> | 
                                 <a href="{{ url('locale/sw') }}" class="{{ app()->getLocale() == 'sw' ? 'active' : '' }}">SW</a>
                             </div>
                             <button type="button" class="icon-btn sideMenuInfo"><i class="fa-solid fa-bars"></i></button>
+                         </div> --}}
+                    </div>
+                    <div class="col-auto d-none d-xl-block">
+                        <div class="header-button">
+                            <a href="#contact" class="th-btn style-radius">@lang('messages.prayer_request')</a>
+                            <button type="button" class="icon-btn sideMenuInfo"><i class="fa-solid fa-bars"></i></button>
+                            <div class="switch-lang sideMenuInfo">
+                                <a href="{{ url('locale/en') }}" class="{{ app()->getLocale() == 'en' ? 'active' : '' }}">EN</a> | 
+                                <a href="{{ url('locale/sw') }}" class="{{ app()->getLocale() == 'sw' ? 'active' : '' }}">SW</a>
+                            </div>
                          </div>
                     </div>
                 </div>
@@ -215,6 +90,49 @@ height:40px;
         </div>
     </div>
 </header>
+
+
+{{-- <header class="th-header header-layout2">
+    <div class="sticky-wrapper sticky">
+        <div class="menu-area">
+            <div class="container">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-auto">
+                        <div class="header-logo">
+                            <a href="index-2.html"><img src="assets/img/logo.svg" width="200" alt="Fitkit"></a>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <nav class="main-menu d-none d-lg-inline-block">
+                            <ul>
+                                <li><a href="#home">@lang('messages.home')</a></li>
+                                <li><a href="#about">@lang('messages.about')</a></li>
+                                <li><a href="#services">@lang('messages.service')</a></li>
+                                <li><a href="#resources">@lang('messages.resource')</a></li>
+                                <li><a href="#updates">@lang('messages.updates')</a></li>
+                                <li><a href="#contacts">@lang('messages.contact')</a></li>
+                                <li><a href="#prayer_requests" style="border: 1px solid#0092B2; padding:2px;">@lang('messages.prayer_request')</a></li>
+                            </ul>
+                        </nav>
+                        <div class="header-button d-flex d-lg-none">
+                            <button type="button" class="icon-btn th-menu-toggle"><i class="far fa-bars"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-auto d-none d-xl-block">
+                        <div class="header-button">
+                            <a href="#contact" class="th-btn style-radius">Get a Quote</a>
+                            <button type="button" class="icon-btn sideMenuInfo"><i class="fa-solid fa-bars"></i></button>
+                            <div class="switch-lang sideMenuInfo">
+                                <a href="{{ url('locale/en') }}" class="{{ app()->getLocale() == 'en' ? 'active' : '' }}">EN</a> | 
+                                <a href="{{ url('locale/sw') }}" class="{{ app()->getLocale() == 'sw' ? 'active' : '' }}">SW</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header> --}}
 
 <section id="home" class="home">
     <div class="container">
@@ -242,7 +160,7 @@ height:40px;
       <div class="row gx-60 gy-60 align-items-center">
           <div class="col-xl-4 col-lg-10">
               <div class="img-box2">
-                  <div class="img1" style="height: 100%"><img src="{{ url('assets/img/user/ceo.jpeg') }}" style="height:100%;" alt="@lang('messages.about')"></div>
+                  <div class="img1" style="height: 100%"><img src="{{ url('assets/img/user/ceo-2.jpg') }}" style="height:100%;" alt="@lang('messages.about')"></div>
               </div>
           </div>
           <div class="col-xl-8">
@@ -273,7 +191,7 @@ height:40px;
               <div class="col-lg-4 col-sm-12">
                   <div class="info-box">
                       <div class="details">
-                          <h3 class="info-box_title" style="color:#F41E1E;font-size:18px;">@lang('messages.vision')</h3><br>
+                          <h3 class="info-box_title" style="color:#0092B2;font-size:18px;">@lang('messages.vision')</h3><br>
                           <p>@lang('messages.vision_message')</p>
                       </div>
                   </div>
@@ -281,7 +199,7 @@ height:40px;
               <div class="col-lg-4 col-sm-12">
                   <div class="info-box">
                       <div class="details">
-                          <h3 class="info-box_title" style="color:#F41E1E;font-size:18px;">@lang('messages.mission')</h3><br>
+                          <h3 class="info-box_title" style="color:#0092B2;font-size:18px;">@lang('messages.mission')</h3><br>
                           <p>@lang('messages.mission_message')</p>
                       </div>
                   </div>
@@ -289,7 +207,7 @@ height:40px;
               <div class="col-lg-4 col-sm-12">
                   <div class="info-box">
                       <div class="details">
-                          <h3 class="info-box_title" style="color:#F41E1E;font-size:18px;">@lang('messages.value')</h3><br>
+                          <h3 class="info-box_title" style="color:#0092B2;font-size:18px;">@lang('messages.value')</h3><br>
                           <p>@lang('messages.value_message')</p>
                       </div>
                   </div>
@@ -321,8 +239,8 @@ height:40px;
                         <div class="service-card-icon">
                             <img src="{{ url('assets/img/icon/trophy.svg') }}" alt="#">
                         </div>
-                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_one')</a></h3>
-                        <p class="box-text123">Timetables, sermon series themes, and live stream access.</p>
+                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_1a')</a></h3>
+                        <p class="box-text123">@lang('messages.service_1b')</p>
                         {{-- <a href="#" class="link-btn style3">@lang('messages.read_more')<i class="fas fa-arrow-right ms-2"></i></a> --}}
                     </div>
                 </div>
@@ -334,8 +252,8 @@ height:40px;
                         <div class="service-card-icon">
                             <img src="{{ url('assets/img/icon/trophy.svg') }}" alt="#">
                         </div>
-                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_two')</a></h3>
-                        <p class="box-text123">Bible study materials, discipleship courses, and theological articles.</p>
+                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_2a')</a></h3>
+                        <p class="box-text123">@lang('messages.service_2b')</p>
                         {{-- <a href="#" class="link-btn style3">@lang('messages.read_more')<i class="fas fa-arrow-right ms-2"></i></a> --}}
                     </div>
                 </div>
@@ -347,8 +265,8 @@ height:40px;
                         <div class="service-card-icon">
                             <img src="{{ url('assets/img/icon/trophy.svg') }}" alt="#">
                         </div>
-                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_three')</a></h3>
-                        <p class="box-text123">Information on evangelism activities, missions, charitable events, and volunteer sign-ups.</p>
+                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_3a')</a></h3>
+                        <p class="box-text123">@lang('messages.service_3b')</p>
                         {{-- <a href="#" class="link-btn style3">@lang('messages.read_more')<i class="fas fa-arrow-right ms-2"></i></a> --}}
                     </div>
                 </div>
@@ -360,8 +278,8 @@ height:40px;
                         <div class="service-card-icon">
                             <img src="{{ url('assets/img/icon/trophy.svg') }}" alt="#">
                         </div>
-                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_four')</a></h3>
-                        <p class="box-text123">Online counseling request forms, spiritual guidance resources, and pastoral contact options.</p>
+                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_4a')</a></h3>
+                        <p class="box-text123">@lang('messages.service_4b')</p>
                         {{-- <a href="#" class="link-btn style3">@lang('messages.read_more')<i class="fas fa-arrow-right ms-2"></i></a> --}}
                     </div>
                 </div>
@@ -373,8 +291,8 @@ height:40px;
                         <div class="service-card-icon">
                             <img src="{{ url('assets/img/icon/trophy.svg') }}" alt="#">
                         </div>
-                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_five')</a></h3>
-                        <p class="box-text123">A digital storefront where books, devotionals, branded merchandise, and music can be purchased or downloaded.</p>
+                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_5a')</a></h3>
+                        <p class="box-text123">@lang('messages.service_5b')</p>
                         {{-- <a href="#" class="link-btn style3">Read More<i class="fas fa-arrow-right ms-2"></i></a> --}}
                     </div>
                 </div>
@@ -386,8 +304,8 @@ height:40px;
                         <div class="service-card-icon">
                             <img src="{{ url('assets/img/icon/trophy.svg') }}" alt="#">
                         </div>
-                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_six')</a></h3>
-                        <p class="box-text123">Registration and updates on programs such as conferences, healing services, revivals, and leadership training sessions.</p>
+                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_6a')</a></h3>
+                        <p class="box-text123">@lang('messages.service_6b')</p>
                         {{-- <a href="#" class="link-btn style3">Read More<i class="fas fa-arrow-right ms-2"></i></a> --}}
                     </div>
                 </div>
@@ -399,8 +317,8 @@ height:40px;
                         <div class="service-card-icon">
                             <img src="{{ url('assets/img/icon/trophy.svg') }}" alt="#">
                         </div>
-                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_seven')</a></h3>
-                        <p class="box-text123">Content tailored for younger audiences, including events, stories, and age-appropriate devotionals.</p>
+                        <h3 class="box-title text-uppercase"><a href="#">@lang('messages.service_7a')</a></h3>
+                        <p class="box-text123">@lang('messages.service_7b')</p>
                         {{-- <a href="#" class="link-btn style3">Read More<i class="fas fa-arrow-right ms-2"></i></a> --}}
                     </div>
                 </div>
@@ -420,6 +338,7 @@ height:40px;
       </div>
       <a class="buy-btn"
         href="https://wa.me/255653064129?text=Hello%2C%20I%20want%20to%20buy%3A%0A*Ballast*%0A*Price%3A*%20Sh30%2C000.00%0A*URL%3A*%20{{ urlencode(url('/')) }}" 
+        onclick=" return confirmAction()"
         target="_blank">
         Buy via WhatsApp
       </a>
@@ -440,23 +359,7 @@ height:40px;
             </div>
         </div>
         <div class="row justify-content-center">
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="service-card2">
-                    <div class="box-content">
-                        <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/docs/book1.png" alt="#">
-                            </div>
-                        </div>
-                        <p class="box-title">Lorem ipsum dolor</p><hr>
-                        <span>Price : 20,000.0 TZS</span>
-                        <div class="justify-content-between d-flex mt-3">
-                            <a class="buy-btn">@lang('messages.buy_via_whatsapp')</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
+            {{-- <div class="col-lg-3 col-md-6 col-sm-12">
                 <div class="service-card2">
                     <div class="box-content">
                         <div class="img-box2">
@@ -467,91 +370,16 @@ height:40px;
                         <p class="box-title">Lorem ipsum dolor</p><hr>
                         <span>Price : 20,000.0 TZS</span>
                         <div class="justify-content-between d-flex mt-3">
-                            <a class="buy-btn">@lang('messages.buy_via_whatsapp')</a>
+                            <a class="buy-btn"
+                                href="https://wa.me/255653064129?text=Hello%2C%20I%20want%20to%20buy%3A%0A*Ballast*%0A*Price%3A*%20Sh30%2C000.00%0A*URL%3A*%20{{ urlencode(url('/')) }}" 
+                                onclick=" return confirmAction()"
+                                target="_blank">
+                                @lang('messages.buy_via_whatsapp')
+                            </a>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="service-card2">
-                    <div class="box-content">
-                        <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/docs/book3.png" alt="#">
-                            </div>
-                        </div>
-                        <p class="box-title">Lorem ipsum dolor</p><hr>
-                        <span>Price : 20,000.0 TZS</span>
-                        <div class="justify-content-between d-flex mt-3">
-                            <a class="buy-btn">@lang('messages.buy_via_whatsapp')</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="service-card2">
-                    <div class="box-content">
-                        <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/docs/book4.png" alt="#">
-                            </div>
-                        </div>
-                        <p class="box-title">Lorem ipsum dolor</p><hr>
-                        <span>Price : 20,000.0 TZS</span>
-                        <div class="justify-content-between d-flex mt-3">
-                            <a class="buy-btn">@lang('messages.buy_via_whatsapp')</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="service-card2">
-                    <div class="box-content">
-                        <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/docs/book5.png" alt="#">
-                            </div>
-                        </div>
-                        <p class="box-title">Lorem ipsum dolor</p><hr>
-                        <span>Price : 20,000.0 TZS</span>
-                        <div class="justify-content-between d-flex mt-3">
-                            <a class="buy-btn">@lang('messages.buy_via_whatsapp')</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="service-card2">
-                    <div class="box-content">
-                        <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/docs/book6.png" alt="#">
-                            </div>
-                        </div>
-                        <p class="box-title">Lorem ipsum dolor</p><hr>
-                        <span>Price : 20,000.0 TZS</span>
-                        <div class="justify-content-between d-flex mt-3">
-                            <a class="buy-btn">@lang('messages.buy_via_whatsapp')</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="service-card2">
-                    <div class="box-content">
-                        <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/docs/book5.png" alt="#">
-                            </div>
-                        </div>
-                        <p class="box-title">Lorem ipsum dolor</p><hr>
-                        <span>Price : 20,000.0 TZS</span>
-                        <div class="justify-content-between d-flex mt-3">
-                            <a class="buy-btn">@lang('messages.buy_via_whatsapp')</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </div> --}}
             <div class="col-lg-3 col-md-6 col-sm-12">
                 <div class="service-card2">
                     <div class="box-content">
@@ -606,120 +434,6 @@ height:40px;
                 </div>
             </div>
         </div>	   
-    </div>
-</div> --}}
-
-{{-- <div id="gallery" class="overflow-hidden123 space">
-    <div class="container">
-        <div class="title-area text-center"><span class="sub-title">@lang('messages.gallery')</span>
-            <h2 class="sec-title text-white">@lang('messages.gallery_portfolio')</h2>
-        </div>
-    </div>
-    <div class="container-fluid p-0">
-        <div class="slider-area">
-            <div class="swiper th-slider gallery-slider1 swiper-initialized swiper-horizontal swiper-backface-hidden" id="gallerySlider1" data-slider-options="{&quot;breakpoints&quot;:{&quot;0&quot;:{&quot;slidesPerView&quot;:1},&quot;576&quot;:{&quot;slidesPerView&quot;:&quot;1&quot;},&quot;768&quot;:{&quot;slidesPerView&quot;:&quot;1&quot;},&quot;992&quot;:{&quot;slidesPerView&quot;:&quot;2&quot;},&quot;1200&quot;:{&quot;slidesPerView&quot;:&quot;3&quot;},&quot;1400&quot;:{&quot;slidesPerView&quot;:&quot;3&quot;}},&quot;centeredSlides&quot;: &quot;true&quot;}">
-                <div class="swiper-wrapper" id="swiper-wrapper-bd019a3c746baa100" aria-live="off" style="transition-duration: 0ms; transform: translate3d(-2322px, 0px, 0px); transition-delay: 0ms;">
-                    <div class="swiper-slide" style="width: 400px; margin-right: 24px;" role="group" aria-label="1 / 8" data-swiper-slide-index="0">
-                        <div class="gallery-card">
-                            <div class="box-img">
-                                <img src="assets/img/project/project_1.png" alt="gallery image">
-                            </div>
-                            <div class="box-content">
-                                <div class="media-body">
-                                    <p class="box-subtitle">Step into style with NsubiliMinistry</p>
-                                    <h3 class="box-title text-uppercase"><a href="#"> – where comfort meets design.</a></h3>
-                                </div>
-                                <div class="box-number">01</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide" style="width: 400px; margin-right: 24px;" role="group" aria-label="2 / 8" data-swiper-slide-index="1">
-                        <div class="gallery-card">
-                            <div class="box-img"><img src="assets/img/project/project_2.png" alt="gallery image"></div>
-                            <div class="box-content">
-                                <div class="media-body">
-                                    <p class="box-subtitle">From the gym to the streets </p>
-                                    <h3 class="box-title text-uppercase"><a href="#">NsubiliMinistry has you covered.</a></h3>
-                                </div>
-                                <div class="box-number">02</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide swiper-slide-prev" style="width: 400px; margin-right: 24px;" role="group" aria-label="3 / 8" data-swiper-slide-index="2">
-                        <div class="gallery-card">
-                            <div class="box-img"><img src="assets/img/project/project_3.jpg" alt="gallery image"></div>
-                            <div class="box-content">
-                                <div class="media-body">
-                                    <p class="box-subtitle">Redefine your active lifestyle </p>
-                                    <h3 class="box-title text-uppercase"><a href="#">with our premium sportswear</a></h3>
-                                </div>
-                                <div class="box-number">03</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide swiper-slide-active" style="width: 400px; margin-right: 24px;" role="group" aria-label="4 / 8" data-swiper-slide-index="3">
-                        <div class="gallery-card">
-                            <div class="box-img"><img src="assets/img/project/project_4.png" alt="gallery image"></div>
-                            <div class="box-content">
-                                <div class="media-body">
-                                    <p class="box-subtitle">@lang('messages.about_title')</p>
-                                    <h3 class="box-title"><a href="#">Wear it, live it, own it.</a></h3>
-                                </div>
-                                <div class="box-number">04</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide swiper-slide-next" style="width: 400px; margin-right: 24px;" role="group" aria-label="5 / 8" data-swiper-slide-index="4">
-                        <div class="gallery-card">
-                            <div class="box-img"><img src="assets/img/project/project_1.png" alt="gallery image"></div>
-                            <div class="box-content">
-                                <div class="media-body">
-                                    <p class="box-subtitle">Stay active. </p>
-                                    <h3 class="box-title"><a href="#">Stay stylish. Stay @lang('messages.about_title').</a></h3>
-                                </div>
-                                <div class="box-number">01</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide" style="width: 400px; margin-right: 24px;" role="group" aria-label="6 / 8" data-swiper-slide-index="5">
-                        <div class="gallery-card">
-                            <div class="box-img"><img src="assets/img/project/project_2.png" alt="gallery image"></div>
-                            <div class="box-content">
-                                <div class="media-body">
-                                    <p class="box-subtitle">Gear up in @lang('messages.about_title') </p>
-                                    <h3 class="box-title"><a href="#">for every challenge life throws your way.</a></h3>
-                                </div>
-                                <div class="box-number">02</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="swiper-slide" role="group" aria-label="8 / 8" style="width: 400px; margin-right: 24px;" data-swiper-slide-index="7">
-                        <div class="gallery-card">
-                            <div class="box-img"><img src="assets/img/project/project_4.png" alt="gallery image"></div>
-                            <div class="box-content">
-                                <div class="media-body">
-                                    <p class="box-subtitle">Unleash your inner athlete "</p>
-                                    <h3 class="box-title"><a href="#">with NsubiliMinistry's collection of sportswear.</a></h3>
-                                </div>
-                                <div class="box-number">04</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="slider-pagination swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal">
-                    <span class="swiper-pagination-bullet" aria-label="Go to Slide 1" tabindex="0"></span>
-                    <span class="swiper-pagination-bullet" aria-label="Go to Slide 2" tabindex="0"></span>
-                    <span class="swiper-pagination-bullet" aria-label="Go to Slide 3" tabindex="0"></span>
-                    <span class="swiper-pagination-bullet swiper-pagination-bullet-active" aria-label="Go to Slide 4" tabindex="0" aria-current="true"></span>
-                    <span class="swiper-pagination-bullet" aria-label="Go to Slide 5" tabindex="0"></span>
-                    <span class="swiper-pagination-bullet" aria-label="Go to Slide 6" tabindex="0"></span>
-                    <span class="swiper-pagination-bullet" aria-label="Go to Slide 7" tabindex="0"></span>
-                    <span class="swiper-pagination-bullet" aria-label="Go to Slide 8"tabindex="0"></span>
-                </div>
-                <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
-            </div>
-        </div>
     </div>
 </div> --}}
 
@@ -863,11 +577,14 @@ height:40px;
     </div>
 </section>
 
-<div class="footer-top-wrap z-index-common position-relative">
+<section id="prayer_requests" class="py-5 footer-top-wrap z-index-common position-relative">
     <div class="container">
-        <div class="footer-contact-wrap bg-black">
-            <div class="row">
+        <div class="footer-contact-wrap bg-black123">
+            <div class="row gx-60 gy-60">
                 <div class="col-lg-6">
+                    <p class="info-box_link">
+                        YOU NEED PRAYES?, CONTACT US
+                    </p><br>
                     <div class="info-box">
                         <div class="info-box_icon">
                             <i class="fas fa-phone"></i>
@@ -877,9 +594,7 @@ height:40px;
                             <h4 class="info-box_link"><a href="tel:@lang('messages.phone_number')">@lang('messages.phone_number')</a></h4>
                         </div>
                     </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="info-box style-right mt-lg-0 mt-4">
+                    <div class="info-box">
                         <div class="info-box_icon">
                             <i class="fas fa-envelope"></i>
                         </div>
@@ -889,10 +604,30 @@ height:40px;
                         </div>
                     </div>
                 </div>
+                <div class="col-lg-6">
+                    <div class="form-data">
+                        <form action="#">
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <input type="text" class="form-control" name="fullname" id="fullname" placeholder="Full name" required style="background:#1D2229;color:white">
+                                </div>
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone number" required style="background:#1D2229;color:white">
+                                </div>
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <textarea name="message" id="message" placeholder="Message..." class="form-control" cols="30" style="background:#1D2229;color:white"></textarea>
+                                </div>
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <button type="submit" class="btn btn-block"><i class="fas fa-sender ms-3"></i> Submit</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 
 <footer class="footer-wrapper footer-layout2 background-image" data-overlay="black" data-opacity="8" style="background-image: url('assets/img/slideshow/prayer.jpg');">
     <div class="widget-area">
@@ -903,7 +638,7 @@ height:40px;
                         <div class="th-widget-about">
                             <div class="about-logo">
                                 <a href="{{ url('/') }}">
-                                    <img src="{{ url('assets/img/icon/logo.png') }}" style123="width:150px;background:#fff;border-top-left-radius:50%;border-top-right-radius:50%;" alt="@lang('messages.site_title')">
+                                    <img src="{{ url('assets/img/icon/logo-new.png') }}" style="width:250px;" alt="@lang('messages.site_title')">
                                 </a>
                             </div>
                             <p class="footer-text">@lang('messages.footer_about')</p>
@@ -921,6 +656,7 @@ height:40px;
                                 <li><a href="#resources">@lang('messages.resource')</a></li>
                                 <li><a href="#events">@lang('messages.event')</a></li>
                                 <li><a href="#contacts">@lang('messages.contact')</a></li>
+                                <li><a href="{{ route('login') }}">@lang('messages.staff')</a></li>
                             </ul>
                         </div>
                     </div>
@@ -930,13 +666,13 @@ height:40px;
                         <h3 class="widget_title">@lang('messages.service')</h3>
                         <div class="menu-all-pages-container">
                             <ul class="menu">
-                                <li><a href="#services">@lang('messages.service_one')</a></li>
-                                <li><a href="#services">@lang('messages.service_two')</a></li>
-                                <li><a href="#services">@lang('messages.service_three')</a></li>
-                                <li><a href="#services">@lang('messages.service_four')</a></li>
-                                <li><a href="#services">@lang('messages.service_five')</a></li>
-                                <li><a href="#services">@lang('messages.service_six')</a></li>
-                                <li><a href="#services">@lang('messages.service_seven')</a></li>
+                                <li><a href="#services">@lang('messages.service_1a')</a></li>
+                                <li><a href="#services">@lang('messages.service_2a')</a></li>
+                                <li><a href="#services">@lang('messages.service_3a')</a></li>
+                                <li><a href="#services">@lang('messages.service_4a')</a></li>
+                                <li><a href="#services">@lang('messages.service_5a')</a></li>
+                                <li><a href="#services">@lang('messages.service_6a')</a></li>
+                                <li><a href="#services">@lang('messages.service_7a')</a></li>
                             </ul>
                         </div>
                     </div>
@@ -946,10 +682,8 @@ height:40px;
                         <h3 class="widget_title">@lang('messages.footer_location1')</h3>
                         <div class="recent-post-wrap">
                             <div class="recent-post">
-                                <div class="media-img">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 256 256">
-                                        <path fill="#f00" d="M128 16a88.1 88.1 0 0 0-88 88c0 75.3 80 132.17 83.41 134.55a8 8 0 0 0 9.18 0C136 236.17 216 179.3 216 104a88.1 88.1 0 0 0-88-88m0 56a32 32 0 1 1-32 32a32 32 0 0 1 32-32" stroke-width="6.5" stroke="#f00" />
-                                    </svg>
+                                <div class="media-img" style="font-size:80px;color:#0092B2;">
+                                    <i class="fas fa-map-marker-alt"></i>
                                 </div>
                                 <div class="media-body">
                                     <h4 class="post-title"><a class="text-inherit">@lang('messages.footer_location2')</a></h4>
@@ -985,7 +719,14 @@ height:40px;
     </div>
 </footer>
 
-<div class="scroll-top show"><svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102"><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" style="transition: stroke-dashoffset 10ms linear; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 241.687;"></path></svg></div>
+<section class="scroll-top show">
+    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" style="transition: stroke-dashoffset 10ms linear; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 241.687;">
+        </path>
+    </svg>
+</section>
+
+
 <script src="{{ url('assets/js/jquery-3.7.1.min.js') }}"></script>
 {{-- <script src="{{ url('assets/js/app.min.js') }}"></script> --}}
 <script src="{{ url('assets/js/main.js') }}"></script>
@@ -996,6 +737,9 @@ height:40px;
         count_visitor();
     });
 
+    function confirmAction() {
+        return confirm("Are you sure you want to perform this action?");
+    }
     /*====== Countdown Timer ======*/
     function log_visitor(){            
         $.ajax({
