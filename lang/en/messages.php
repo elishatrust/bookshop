@@ -55,6 +55,14 @@ return [
      'gallery_portfolio' => 'Our Portfolio Gallery',
      // prayer_request
      'prayer_request' => 'Prayer Request',
+     'prayer_message' => 'IF YOU NEED PRAYES, PLEASE CONTACT US',
+     'full_name' => 'Enter full name',
+     'phone_number2' => 'Enter phone number',
+     'message' => 'Enter a message...',
+     'submit' => 'Send Message',
+     'prayer_request' => 'Prayer Request',
+     'prayer_request' => 'Prayer Request',
+
      // Contacts
      'contact' => 'Contacts',
      'phone_title' => 'Call Us Anytime:',

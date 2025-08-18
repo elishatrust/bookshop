@@ -1,4 +1,4 @@
-<div class="overlay_menu">
+{{-- <div class="overlay_menu">
     <button class="btn btn-primary btn-icon btn-icon-mini btn-round"><i class="zmdi zmdi-close"></i></button>
     <div class="container">        
         <div class="row clearfix">
@@ -75,10 +75,10 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 
 <div class="overlay" style="display: none;"></div>
-<div class="overlay_menu">
+{{-- <div class="overlay_menu">
     <button class="btn btn-primary btn-icon btn-icon-mini btn-round"><i class="zmdi zmdi-close"></i></button>
     <div class="container">        
         <div class="row clearfix">
@@ -155,13 +155,13 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 
 <aside id="minileftbar" class="minileftbar">
     <ul class="menu_list">
         <li>
             <a href="javascript:void(0);" class="bars" style="display: inline;"></a>
-            <a class="navbar-brand" href="index.html"><img src="assets/images/logo.svg" alt="Alpino"></a>
+            <a class="navbar-brand" href="#"><img src="{{ url('assets/img/icon/favicon.jpg') }}" alt="#NM"></a>
         </li>
         <li><a href="javascript:void(0);" class="btn_overlay hidden-sm-down"><i class="zmdi zmdi-search"></i></a></li>        
         <li><a href="javascript:void(0);" class="menu-sm"><i class="zmdi zmdi-swap"></i></a></li>        
@@ -201,28 +201,14 @@
     <ul class="menu_list">
         <li>
             <a href="javascript:void(0);" class="bars" style="display: inline;"></a>
-            <a class="navbar-brand" href="javascript:"><img src="{{ asset('assets/images/logo.svg') }}"
-                    alt="Alpino"></a>
+            <a class="navbar-brand" href="javascript:"><img src="{{ url('assets/img/icon/favicon.jpg') }}" alt="#NM"></a>
         </li>
         <li><a href="javascript:" class="menu-sm"><i class="zmdi zmdi-swap"></i></a></li>
-        <li class="notifications badgebit">
-            <a href="javascript:" title="Notification">
-                <i class="zmdi zmdi-notifications"></i>
-                <div class="notify">
-                    <span class="heartbit"></span>
-                    <span class="point"></span>
-                </div>
-            </a>
-        </li>
-        <li><a href="javascript:" title="Inbox"><i class="zmdi zmdi-email"></i></a></li>
-        <li><a href="javascript:" title="Contact List"><i class="zmdi zmdi-account-box-phone"></i></a></li>
-        <li><a href="javascript:" title="Message"><i class="zmdi zmdi-comments"></i></a></li>
         <li><a href="javascript:" title="Full-screen" class="fullscreen" data-provide="fullscreen"><i class="zmdi zmdi-fullscreen"></i></a>
         </li>
         <li class="power">
-            {{-- <a href="{{ route('settings') }}" title="Settings" class="js-right-sidebar"><i
-                    class="zmdi zmdi-settings zmdi-hc-spin"></i></a>
-            <a href="{{ route('logout') }}" title="Logout" class="mega-menu"><i class="zmdi zmdi-power"></i></a> --}}
+            <a href="{{ route('settings') }}" title="Settings" class="js-right-sidebar"><i class="zmdi zmdi-settings zmdi-hc-spin"></i></a>
+            <a href="{{ route('logout') }}" title="Logout" class="mega-menu"><i class="zmdi zmdi-power"></i></a>
         </li>
     </ul>
 </aside>
@@ -234,7 +220,7 @@
                 <li>
                     <div class="user-info m-b-20">
                         <div class="image" title="View profile">
-                            <a href="{{ url('user/profile')}}"><img src="{{ asset('assets/avatar.jpg') }}" alt="User"></a>
+                            <a href="{{ url('user/profile')}}"><img src="{{ asset('assets/backend/avatar.jpg') }}" alt="User"></a>
                         </div>
                         <div class="detail">
                             <h6 title="FullName" id="name"></h6>
@@ -250,87 +236,36 @@
                     <a href="{{ route('admin-dashboard') }}">
                         <i class="zmdi zmdi-apps"></i><span>Dashboard</span>
                     </a>
-                </li>                 
-                {{-- <li class=" @if (Request::segment(2) == 'user') active open @endif ">
+                </li>
+                <li class=" @if (Request::segment(2) == 'users') active open @endif ">
                     <a href="{{ route('admin-user') }}">
                         <i class="zmdi zmdi-accounts-alt"></i><span>Users</span>
                     </a>
                 </li>
-                <li class=" @if (Request::segment(2) == 'supplier') active open @endif ">
-                    <a href="{{ route('admin-supplier') }}">
-                        <i class="zmdi zmdi-truck"></i><span>Supplier</span>
+                <li class=" @if (Request::segment(2) == 'prayers') active open @endif ">
+                    <a href="{{ route('admin-prayer-requests') }}">
+                        <i class="zmdi zmdi-truck"></i><span>Prayer Requests</span>
                     </a>
                 </li>
-                <li class=" @if (Request::segment(2) == 'category') active open @endif ">
-                    <a href="{{ route('admin-category') }}">
-                        <i class="zmdi zmdi-dialpad"></i><span>Category</span>
+                <li class=" @if (Request::segment(2) == 'updates') active open @endif ">
+                    <a href="{{ route('admin-update-events') }}">
+                        <i class="zmdi zmdi-dialpad"></i><span>Updates/Events</span>
                     </a>
                 </li>
-                <li class=" @if (Request::segment(2) == 'product') active open @endif ">
-                    <a href="{{ route('admin-product') }}">
-                        <i class="zmdi zmdi-delicious"></i><span>Product</span>
+                <li class=" @if (Request::segment(2) == 'books') active open @endif ">
+                    <a href="{{ route('admin-book-uploads') }}">
+                        <i class="zmdi zmdi-delicious"></i><span>Upload Books</span>
                     </a>
-                </li> --}}
-                <li class="header">TRANSACTION</li>
-                {{-- <li class=" @if (Request::segment(2) == 'expense') active open @endif ">
-                    <a href="{{ route('admin-expense') }}">
-                        <i class="zmdi zmdi-undo"></i><span>Expense</span>
-                    </a>
-                </li>
-                <li class=" @if (Request::segment(2) == 'purchase') active open @endif ">
-                    <a href="{{ route('admin-purchase') }}">
-                        <i class="zmdi zmdi-redo"></i><span>Purchase</span>
-                    </a>
-                </li>
-                <li class=" @if (Request::segment(2) == 'sales') active open @endif ">
-                    <a href="{{ route('admin-sales') }}">
-                        <i class="zmdi zmdi-shopping-basket"></i><span>Sales List</span>
-                    </a>
-                </li>
+                </li> 
                 <li class=" @if (Request::segment(2) == 'orders') active open @endif ">
-                    <a href="#">
-                        <i class="zmdi zmdi-money-box"></i><span>New Transaction</span>
+                    <a href="{{ route('admin-book-orders') }}">
+                        <i class="zmdi zmdi-delicious"></i><span>Book Orders</span>
                     </a>
-                </li>
-                <li class=" @if (Request::segment(2) == 'orders') active open @endif ">
-                    <a href="#">
-                        <i class="zmdi zmdi-money"></i><span>Active Transaction</span>
-                    </a>
-                </li>
-                <li class="header">REPORT</li>
-                <li class=" @if (Request::segment(2) == 'orders') active open @endif ">
-                    <a href="#">
-                        <i class="zmdi zmdi-chart"></i><span>Income</span>
-                    </a>
-                </li> --}}
+                </li> 
+                
+
                 <!-- USER MENU -->
-                @elseif (Auth::user()->role == '2')  
-                {{-- <li class=" @if (Request::segment(1) == 'user-dashboard') active open @endif ">
-                    <a href="{{ route('user-dashboard') }}">
-                        <i class="zmdi zmdi-home"></i><span>Dashboard</span>
-                    </a>
-                </li> --}}
-                <li class="header">TRANSACTION</li>
-                {{-- <li class=" @if (Request::segment(2) == 'orders') active open @endif ">
-                    <a href="#">
-                        <i class="zmdi zmdi-swap-alt"></i><span>Expenses</span>
-                    </a>
-                </li>
-                <li class=" @if (Request::segment(2) == 'orders') active open @endif ">
-                    <a href="#">
-                        <i class="zmdi zmdi-swap-alt"></i><span>Purchase</span>
-                    </a>
-                </li>
-                <li class=" @if (Request::segment(2) == 'orders') active open @endif ">
-                    <a href="#">
-                        <i class="zmdi zmdi-swap-alt"></i><span>New Transaction</span>
-                    </a>
-                </li>
-                <li class=" @if (Request::segment(2) == 'orders') active open @endif ">
-                    <a href="#">
-                        <i class="zmdi zmdi-swap-alt"></i><span>Active Transaction</span>
-                    </a>
-                </li> --}}
+                @elseif (Auth::user()->role == '2') 
 
                 @endif
             </ul>

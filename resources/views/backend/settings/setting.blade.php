@@ -1,6 +1,6 @@
 
 
-@extends('pos.layouts.app')
+@extends('backend.layouts.app')
 @section('content')
 
 <section class="content contact">

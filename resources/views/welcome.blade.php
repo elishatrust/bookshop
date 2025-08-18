@@ -34,7 +34,7 @@
                 <li><a href="#resources">@lang('messages.resource')</a></li>
                 <li><a href="#updates">@lang('messages.updates')</a></li>
                 <li><a href="#contacts">@lang('messages.contact')</a></li>
-                <li><a href="#prayer_requests" style="border: 1px solid#0092B2; padding:2px;">@lang('messages.prayer_request')</a></li>
+                <li><a href="#prayer_requests" style="color:#0092B2; font-weight:bold;">@lang('messages.prayer_request')</a></li>
             </ul>
         </div>
     </div>
@@ -61,24 +61,20 @@
                                 <li><a href="#resources">@lang('messages.resource')</a></li>
                                 <li><a href="#updates">@lang('messages.updates')</a></li>
                                 <li><a href="#contacts">@lang('messages.contact')</a></li>
-                                <li><a href="#prayer_requests" style="border: 1px solid#0092B2; padding:2px;">@lang('messages.prayer_request')</a></li>
                             </ul>
                         </nav>
                         <div class="header-button d-flex d-lg-none">
-                            <button type="button" class="icon-btn th-menu-toggle"><i class="far fa-bars"></i></button>
-                        </div>
-                        {{-- <div class="header-button d-flex d-lg-none">
                             <div class="switch-lang sideMenuInfo">
                                 <a href="{{ url('locale/en') }}" class="{{ app()->getLocale() == 'en' ? 'active' : '' }}">EN</a> | 
                                 <a href="{{ url('locale/sw') }}" class="{{ app()->getLocale() == 'sw' ? 'active' : '' }}">SW</a>
                             </div>
-                            <button type="button" class="icon-btn sideMenuInfo"><i class="fa-solid fa-bars"></i></button>
-                         </div> --}}
+                            <button type="button" class="icon-btn th-menu-toggle"><i class="far fa-bars"></i></button>
+                        </div>
                     </div>
                     <div class="col-auto d-none d-xl-block">
                         <div class="header-button">
-                            <a href="#contact" class="th-btn style-radius">@lang('messages.prayer_request')</a>
-                            <button type="button" class="icon-btn sideMenuInfo"><i class="fa-solid fa-bars"></i></button>
+                            <a href="#prayer_requests" class="th-btn style-radius">@lang('messages.prayer_request')</a>
+                            {{-- <button type="button" class="icon-btn sideMenuInfo"><i class="fa-solid fa-bars"></i></button> --}}
                             <div class="switch-lang sideMenuInfo">
                                 <a href="{{ url('locale/en') }}" class="{{ app()->getLocale() == 'en' ? 'active' : '' }}">EN</a> | 
                                 <a href="{{ url('locale/sw') }}" class="{{ app()->getLocale() == 'sw' ? 'active' : '' }}">SW</a>
@@ -90,49 +86,6 @@
         </div>
     </div>
 </header>
-
-
-{{-- <header class="th-header header-layout2">
-    <div class="sticky-wrapper sticky">
-        <div class="menu-area">
-            <div class="container">
-                <div class="row align-items-center justify-content-between">
-                    <div class="col-auto">
-                        <div class="header-logo">
-                            <a href="index-2.html"><img src="assets/img/logo.svg" width="200" alt="Fitkit"></a>
-                        </div>
-                    </div>
-                    <div class="col-auto">
-                        <nav class="main-menu d-none d-lg-inline-block">
-                            <ul>
-                                <li><a href="#home">@lang('messages.home')</a></li>
-                                <li><a href="#about">@lang('messages.about')</a></li>
-                                <li><a href="#services">@lang('messages.service')</a></li>
-                                <li><a href="#resources">@lang('messages.resource')</a></li>
-                                <li><a href="#updates">@lang('messages.updates')</a></li>
-                                <li><a href="#contacts">@lang('messages.contact')</a></li>
-                                <li><a href="#prayer_requests" style="border: 1px solid#0092B2; padding:2px;">@lang('messages.prayer_request')</a></li>
-                            </ul>
-                        </nav>
-                        <div class="header-button d-flex d-lg-none">
-                            <button type="button" class="icon-btn th-menu-toggle"><i class="far fa-bars"></i></button>
-                        </div>
-                    </div>
-                    <div class="col-auto d-none d-xl-block">
-                        <div class="header-button">
-                            <a href="#contact" class="th-btn style-radius">Get a Quote</a>
-                            <button type="button" class="icon-btn sideMenuInfo"><i class="fa-solid fa-bars"></i></button>
-                            <div class="switch-lang sideMenuInfo">
-                                <a href="{{ url('locale/en') }}" class="{{ app()->getLocale() == 'en' ? 'active' : '' }}">EN</a> | 
-                                <a href="{{ url('locale/sw') }}" class="{{ app()->getLocale() == 'sw' ? 'active' : '' }}">SW</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</header> --}}
 
 <section id="home" class="home">
     <div class="container">
@@ -577,14 +530,11 @@
     </div>
 </section>
 
-<section id="prayer_requests" class="py-5 footer-top-wrap z-index-common position-relative">
+<section class="footer-top-wrap z-index-common position-relative">
     <div class="container">
-        <div class="footer-contact-wrap bg-black123">
-            <div class="row gx-60 gy-60">
-                <div class="col-lg-6">
-                    <p class="info-box_link">
-                        YOU NEED PRAYES?, CONTACT US
-                    </p><br>
+        <div class="footer-contact-wrap">
+            <div class="row">
+                <div class="col-lg-6 col-sm-12">
                     <div class="info-box">
                         <div class="info-box_icon">
                             <i class="fas fa-phone"></i>
@@ -594,7 +544,9 @@
                             <h4 class="info-box_link"><a href="tel:@lang('messages.phone_number')">@lang('messages.phone_number')</a></h4>
                         </div>
                     </div>
-                    <div class="info-box">
+                </div>
+                <div class="col-lg-6 col-sm-12">
+                    <div class="info-box style-right mt-lg-0 mt-4">
                         <div class="info-box_icon">
                             <i class="fas fa-envelope"></i>
                         </div>
@@ -604,21 +556,34 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-6">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="prayer_requests" class="m-0  bg-black footer-top-wrap z-index-common position-relative space">
+    <div class="container">
+        <div class="footer-contact-wrap bg-black123">
+            <p class="text-center" style="font-size:25px;font-weight:500;">@lang('messages.prayer_message')</p>
+            <div class="row" style="padding: 20px 0;">
+                <div class="col-lg-12 col-sm-12">
+                    <br><hr><br>
+                    <div id="notification"></div>
                     <div class="form-data">
-                        <form action="#">
+                        <form id="form" onsubmit="save(event)" enctype="multipart/form-data">
+                            @csrf
                             <div class="row">
-                                <div class="col-md-12 col-sm-12 form-group">
-                                    <input type="text" class="form-control" name="fullname" id="fullname" placeholder="Full name" required style="background:#1D2229;color:white">
+                                <div class="col-md-6 col-sm-12 form-group">
+                                    <input type="text" class="form-control" name="full_name" id="full_name" placeholder="@lang('messages.full_name')" required style="background:#1D2229;color:white">
+                                </div>
+                                <div class="col-md-6 col-sm-12 form-group">
+                                    <input type="number" class="form-control" name="phone_number" id="phone_number" placeholder="@lang('messages.phone_number2')" required style="background:#1D2229;color:white">
                                 </div>
                                 <div class="col-md-12 col-sm-12 form-group">
-                                    <input type="number" class="form-control" name="phone" id="phone" placeholder="Phone number" required style="background:#1D2229;color:white">
+                                    <textarea name="message" id="message" placeholder="@lang('messages.message')" class="form-control" cols="30" style="background:#1D2229;color:white"></textarea>
                                 </div>
                                 <div class="col-md-12 col-sm-12 form-group">
-                                    <textarea name="message" id="message" placeholder="Message..." class="form-control" cols="30" style="background:#1D2229;color:white"></textarea>
-                                </div>
-                                <div class="col-md-12 col-sm-12 form-group">
-                                    <button type="submit" class="btn btn-block"><i class="fas fa-sender ms-3"></i> Submit</button>
+                                    <input type="submit" class="form-control" name="submit" id="submit" value="@lang('messages.submit')" style="background:#1D2229;color:white">
                                 </div>
                             </div>
                         </form>
@@ -728,8 +693,8 @@
 
 
 <script src="{{ url('assets/js/jquery-3.7.1.min.js') }}"></script>
-{{-- <script src="{{ url('assets/js/app.min.js') }}"></script> --}}
-<script src="{{ url('assets/js/main.js') }}"></script>
+<script src="{{ url('assets/js/app.min.js') }}"></script>
+{{-- <script src="{{ url('assets/js/main.js') }}"></script> --}}
 <script type="text/javascript">
 
     $(document).ready(function() {
@@ -766,6 +731,45 @@
                 var visit = data.data;
                 $("#visit_no").html(visit);
             }
+        });
+    }
+
+    /*====== Prayer Requests ======*/
+    function save(e) {
+        e.preventDefault();
+
+        var form = document.getElementById('form');
+        var formData = new FormData(form);
+
+        jQuery.ajax({
+            type: "POST",
+            url: "{{ route('prayer-request-save') }}",
+            data: formData,
+            dataType: 'json',
+            processData: false,
+            contentType: false,
+            cache: false,
+            success: function (data) {
+                $("#notification")
+                    .html("<span style='color:white;padding:10px;margin-bottom:20px;'>Loading...</span>");
+
+                if (data.status === 200) {
+                    $("#notification")
+                        .html(`<span style="background:green;color:white;padding:10px 20px;margin-bottom:20px;border-radius:50px;display12:inline-block;">${data.message}</span>`)
+                        .fadeOut(8000);
+                    $("#form")[0].reset();
+                }
+                if (data.status === 500) {
+                    $("#notification")
+                        .html(`<span style="background:red;color:white;padding:10px 20px;margin-bottom:20px;border-radius:50px;display12:inline-block;">${data.message}</span>`)
+                        .fadeOut(8000);
+                } else {
+                    $("#notification")
+                        .html("<span style='background:red;color:white;padding:10px 20px;margin-bottom:20px;border-radius:50px;display12:inline-block;'>Something went wrong, Please Try Again!</span>")
+                        .fadeOut(6000);
+                }
+            }
+
         });
     }
 
