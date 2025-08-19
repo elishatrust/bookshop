@@ -577,7 +577,7 @@
                                     <input type="text" class="form-control" name="full_name" id="full_name" placeholder="@lang('messages.full_name')" required style="background:#1D2229;color:white">
                                 </div>
                                 <div class="col-md-6 col-sm-12 form-group">
-                                    <input type="number" class="form-control" name="phone_number" id="phone_number" placeholder="@lang('messages.phone_number2')" required style="background:#1D2229;color:white">
+                                    <input type="number" class="form-control" name="phone_number" id="phone_number" placeholder="@lang('messages.phone_number2')" maxlength="10" required style="background:#1D2229;color:white">
                                 </div>
                                 <div class="col-md-12 col-sm-12 form-group">
                                     <textarea name="message" id="message" placeholder="@lang('messages.message')" class="form-control" cols="30" style="background:#1D2229;color:white"></textarea>
@@ -693,8 +693,8 @@
 
 
 <script src="{{ url('assets/js/jquery-3.7.1.min.js') }}"></script>
-<script src="{{ url('assets/js/app.min.js') }}"></script>
-{{-- <script src="{{ url('assets/js/main.js') }}"></script> --}}
+{{-- <script src="{{ url('assets/js/app.min.js') }}"></script> --}}
+<script src="{{ url('assets/js/main.js') }}"></script>
 <script type="text/javascript">
 
     $(document).ready(function() {
@@ -749,25 +749,43 @@
             processData: false,
             contentType: false,
             cache: false,
+            // success: function (data) {
+            //     $("#notification")
+            //         .html("<span style='color:white;padding:10px;margin-bottom:20px;'>Loading...</span>");
+
+            //     if (data.status === 200) {
+            //         $("#notification")
+            //             .html(`<span style="background:green;color:white;padding:15px;margin-bottom:20px;border-radius:50px;display:block;text-align:center">${data.message}</span>`)
+            //             .fadeOut(8000);
+            //         $("#form")[0].reset();
+            //     }
+            //     if (data.status === 500) {
+            //         $("#notification")
+            //             .html(`<span style="background:red;color:white;padding:15px;margin-bottom:20px;border-radius:50px;display:block;text-align:center">${data.message}</span>`)
+            //             .fadeOut(8000);
+            //     } else {
+            //         $("#notification")
+            //             .html("<span style='background:red;color:white;padding:15px;margin-bottom:20px;border-radius:50px;display:block;text-align:center'>Something went wrong, Please Try Again!</span>")
+            //             .fadeOut(6000);
+            //     }
+            // }
+
             success: function (data) {
-                $("#notification")
-                    .html("<span style='color:white;padding:10px;margin-bottom:20px;'>Loading...</span>");
+                $("#notification").html("<span style='color:white;padding:10px;'>Loading...</span>");
 
                 if (data.status === 200) {
                     $("#notification")
-                        .html(`<span style="background:green;color:white;padding:10px 20px;margin-bottom:20px;border-radius:50px;display12:inline-block;">${data.message}</span>`)
+                        .html(`<span style="background:green;color:white;padding:15px;border-radius:50px;display:block;text-align:center">${data.message} ):</span>`)
                         .fadeOut(8000);
                     $("#form")[0].reset();
                 }
-                if (data.status === 500) {
-                    $("#notification")
-                        .html(`<span style="background:red;color:white;padding:10px 20px;margin-bottom:20px;border-radius:50px;display12:inline-block;">${data.message}</span>`)
-                        .fadeOut(8000);
-                } else {
-                    $("#notification")
-                        .html("<span style='background:red;color:white;padding:10px 20px;margin-bottom:20px;border-radius:50px;display12:inline-block;'>Something went wrong, Please Try Again!</span>")
-                        .fadeOut(6000);
-                }
+            },
+            error: function (xhr) {
+                let res = xhr.responseJSON;
+
+                $("#notification")
+                    .html(`<span style="background:red;color:white;padding:15px;border-radius:50px;display:block;text-align:center">${res?.error ?? "Error, Please Try Again (: "}</span>`)
+                    .fadeOut(8000);
             }
 
         });

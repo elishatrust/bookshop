@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Models\WarehouseModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -23,7 +22,7 @@ class UserController extends Controller
                 'header' => 'User',
             ];
 
-        return view('backend.user.list', compact('data'));
+        return view('backend.users.list', compact('data'));
     }
 
     public function listView(Request $request)
@@ -48,7 +47,7 @@ class UserController extends Controller
         $search = $search->where('email','like','%'.$request->email.'%');
         // Search End
 
-        return view('backend.user.list_view', compact('data'));
+        return view('backend.users.list_view', compact('data'));
     }
 
     public function saveUser(Request $request)
@@ -78,8 +77,7 @@ class UserController extends Controller
             $password = $request->input('password');
             $role = $request->input('user_role');
             $user_status = $request->input('user_status');
-            $user_id = Auth::user()->id;
-            $user_code = rand(00000,99999);    
+            $user_id = Auth::user()->id;   
 
             if(empty($hidden_id)):
                 $saveData = [
@@ -89,7 +87,6 @@ class UserController extends Controller
                     'email' => $email,
                     'location' => $location,
                     'role' => $role,
-                    'user_code' => $user_code,
                     'password' => Hash::make($password),
                     'status' => $user_status,
                     'created_by' => $user_id,
@@ -140,14 +137,16 @@ class UserController extends Controller
 
     public function editUser($id)
     {
-        $data = User::findUser($id);
+        $data = User::findOrFail($id);
+
         return response()->json(['data'=>$data, 'id'=>Crypt::encrypt($id)]);
     }
 
     public function deleteUser($id)
     {
         try {
-            $data = User::updateUser($id);
+            $data = User::where('id', '=', $id)->update(['archive' => 1]);
+
             if($data)
             {
                 $message='User deleted successfully';

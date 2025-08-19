@@ -1,13 +1,13 @@
 
 
-@extends('pos.layouts.app')
-<link rel="stylesheet" href="{{ asset('assets/plugins/jquery-datatable/dataTables.bootstrap4.min.css')}}">
+@extends('backend.layouts.app')
+<link rel="stylesheet" href="{{ asset('assets/backend/plugins/jquery-datatable/dataTables.bootstrap4.min.css')}}">
 @section('content')
 
 <section class="content contact">
     <div class="container-fluid">
 
-        @include('pos.layouts.header')
+        @include('backend.layouts.header')
 
         <div class="row clearfix">
             <div class="col-lg-12 col-sm-12">
@@ -15,7 +15,7 @@
                     <div class="body">
 
                         <div id="getView">
-                            <img src="{{ asset('assets/loader.svg') }}" alt="">
+                            <img src="{{ asset('assets/backend/loader.svg') }}" alt="">
                         </div>
 
                     </div>
@@ -80,7 +80,7 @@
                             </div>
                             <span class="text-danger" id="password-option">Note: Enter a password if you want to change it.</span>
                         </div>
-                        <div class="col-md-6 col-sm-12">
+                        <div class="col-md-12 col-sm-12">
                             <label for="">Location <span class="text-danger">*</span></label>
                             <div class="form-group">
                                 <input type="text" id="location" name="location" class="form-control" placeholder="Enter location" required>

@@ -45,7 +45,7 @@
 
             <div class="row clearfix">
                 <div class="col-lg-3 col-md-6 col-sm-12">
-                    {{-- <a href="{{ route('admin-user') }}"> --}}
+                    <a href="{{ route('admin-user') }}">
                         <div class="card text-center">
                             <div class="body">
                                 <p class="m-b-20"><i class="zmdi zmdi-account-box zmdi-hc-3x col-green"></i></p>

@@ -9,10 +9,8 @@
                 <th>Phone</th>
                 <th>Email</th>
                 <th>Location</th>
-                <th>Code</th>
                 <th>Role</th>
                 <th>Status</th>
-                {{-- <th>Created On</th> --}}
                 <th>Action</th>
             </tr>
         </thead>
@@ -26,7 +24,6 @@
                 <td title="Phone Number">{{ $item->phone }}</td>
                 <td title="Email">{{ $item->email }}</td>
                 <td title="Location">{{ $item->location }}</td>
-                <td title="User Code">{{ $item->user_code }}</td>
                 <td title="Role">
                     @if (!empty($item->role==1))
                     <span class="text-danger">Admin</span>
@@ -41,7 +38,6 @@
                     <span class="badge badge-default m-l-10 hidden-sm-down px-2">Inactive</span>
                     @endif
                 </td>
-                {{-- <td><p class="mt-2">{{ \Carbon\Carbon::parse($item->created_at)->format('d-m-Y') }}</p></td> --}}
                 <td title="Action">
                     <button class="badge badge-default btn-icon btn-icon-mini p-2" title="Edit Action"  onclick="editUser({{$item->id}})">
                         <i class="zmdi zmdi-edit text-info"></i>

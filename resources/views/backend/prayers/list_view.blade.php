@@ -4,46 +4,41 @@
         <thead>
             <tr>
                 <th>#</th>
-                <th>Title</th>
-                <th>Description</th>
-                <th>Amount(TZS)</th>
-                <th>Status</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Message</th>
+                <th>Date/Time</th>
+                {{-- <th>Status</th> --}}
                 <th>Action</th>
             </tr>
         </thead>
         <tbody>
-            @php $TotalAmount=0; $n=1; @endphp
+            @php $n=1; @endphp
             @foreach ($data as $item)
-            @php
-                $TotalAmount = $TotalAmount + $item->amount;
-            @endphp
             <tr>
-                <td>{{ $n }}</td>
-                <td>{{ $item->title }}</td>
-                <td>{{ $item->description }}</td>
-                <td>{{ $item->amount }}</td>
-                <td>
-                    @if (!empty($item->show_status==0))
-                    <span class="badge badge-success m-l-10 hidden-sm-down">Active</span>
-                    @elseif ($item->show_status==1)
-                    <span class="badge badge-warning m-l-10 hidden-sm-down">Inactive</span>
+                <td title="ID">{{ $n }}</td>
+                <td title="Full Name">{{ $item->full_name }}</td>
+                <td title="Phone Number">{{ $item->phone_number }}</td>
+                <td title="Message">{{ \Illuminate\Support\Str::words($item->message, 5, '...') }}</td>
+                <td title="Date/Time">{{ \Carbon\Carbon::parse($item->created_at)->format('d-m-Y h:i A') }}</td>
+                {{-- <td title="Status">
+                    @if (!empty($item->status==0))
+                    <span class="badge badge-success m-l-10 hidden-sm-down px-2">Active</span>
+                    @else
+                    <span class="badge badge-default m-l-10 hidden-sm-down px-2">Inactive</span>
                     @endif
-                </td>
-                <td>
-                    <button class="badge badge-default btn-icon btn-icon-mini p-2" title="Edit Action"  onclick="editExpense({{$item->id}})">
-                        <i class="zmdi zmdi-edit text-info"></i>
+                </td> --}}
+                <td title="Action">
+                    <button class="badge badge-default btn-icon btn-icon-mini p-2" title="Edit Action"  onclick="viewPrayer({{$item->id}})">
+                        <i class="zmdi zmdi-eye text-info"></i>
                     </button>
-                    <button class="badge badge-default btn-icon btn-icon-mini p-2" title="Delete Action" onclick="deleteExpense({{$item->id}})">
+                    <button class="badge badge-default btn-icon btn-icon-mini p-2" title="Delete Action" onclick="deletePrayer({{$item->id}})">
                         <i class="zmdi zmdi-delete text-danger"></i>
                     </button>
                 </td>
             </tr>
             @php $n++; @endphp
             @endforeach
-            <tr style="font-weight: 900">
-                <td colspan="3">TOTAL</td>
-                <td colspan="3">{{ number_format($TotalAmount,2) }}</td>
-            </tr>
         </tbody>
     </table>
 </div>

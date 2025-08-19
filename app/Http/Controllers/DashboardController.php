@@ -23,13 +23,13 @@ class DashboardController extends Controller
 
         if ($userRole == '1') 
         {
-            // $user = User::getCountable();
+            $user = User::where('archive','=',0)->count();
             // $inactiveUser = User::getCountableInactive();
             // $product = ProductModel::getCountable();
             // $category = CategoryModel::getCountable();
             // $warehouse = WarehouseModel::getCountable();
             // $sales = SaleModel::getCountable();    
-            return view('backend.dashboard.admin_dashboard', compact('data'));
+            return view('backend.dashboard.admin_dashboard', compact('data','user'));
         } 
         elseif ($userRole == '2') 
         {

@@ -237,29 +237,29 @@
                         <i class="zmdi zmdi-apps"></i><span>Dashboard</span>
                     </a>
                 </li>
-                <li class=" @if (Request::segment(2) == 'users') active open @endif ">
+                <li class=" @if (Request::segment(2) == 'user') active open @endif ">
                     <a href="{{ route('admin-user') }}">
                         <i class="zmdi zmdi-accounts-alt"></i><span>Users</span>
                     </a>
                 </li>
-                <li class=" @if (Request::segment(2) == 'prayers') active open @endif ">
-                    <a href="{{ route('admin-prayer-requests') }}">
-                        <i class="zmdi zmdi-truck"></i><span>Prayer Requests</span>
+                <li class=" @if (Request::segment(2) == 'prayer') active open @endif ">
+                    <a href="{{ route('admin-prayer') }}">
+                        <i class="zmdi zmdi-comment-more"></i><span>Prayer Requests</span>
                     </a>
                 </li>
-                <li class=" @if (Request::segment(2) == 'updates') active open @endif ">
+                <li class=" @if (Request::segment(2) == 'update') active open @endif ">
                     <a href="{{ route('admin-update-events') }}">
-                        <i class="zmdi zmdi-dialpad"></i><span>Updates/Events</span>
+                        <i class="zmdi zmdi-book-image"></i><span>Updates/Events</span>
                     </a>
                 </li>
                 <li class=" @if (Request::segment(2) == 'books') active open @endif ">
                     <a href="{{ route('admin-book-uploads') }}">
-                        <i class="zmdi zmdi-delicious"></i><span>Upload Books</span>
+                        <i class="zmdi zmdi-city-alt"></i><span>Upload Books</span>
                     </a>
                 </li> 
                 <li class=" @if (Request::segment(2) == 'orders') active open @endif ">
                     <a href="{{ route('admin-book-orders') }}">
-                        <i class="zmdi zmdi-delicious"></i><span>Book Orders</span>
+                        <i class="zmdi zmdi-shopping-cart"></i><span>Book Orders</span>
                     </a>
                 </li> 
                 

@@ -57,8 +57,12 @@ Route::group(['middleware' => 'admin', 'prefix' => 'admin'], function () {
     Route::get('user-edit/{id}', [UserController::class, 'editUser'])->name('admin-user-edit');
     Route::get('user-delete/{id}', [UserController::class, 'deleteUser'])->name('admin-user-delete');
 
-
-    Route::get('prayer-requests', [PrayerController::class, 'list'])->name('admin-prayer-requests');
+    # Prayers
+    Route::get('prayer', [PrayerController::class, 'list'])->name('admin-prayer');
+    Route::get('prayer-view', [PrayerController::class, 'listView'])->name('admin-prayer-view');
+    Route::get('prayer-delete/{id}', [PrayerController::class, 'deletePrayer'])->name('admin-delete-prayer');
+    Route::get('prayer-view/{id}', [PrayerController::class, 'viewPrayer'])->name('admin-view-prayer');
+    
     Route::get('update-events', [UpdateController::class, 'list'])->name('admin-update-events');
     Route::get('book-uploads', [BookController::class, 'list'])->name('admin-book-uploads');
     Route::get('book-orders', [OrderController::class, 'list'])->name('admin-book-orders');
