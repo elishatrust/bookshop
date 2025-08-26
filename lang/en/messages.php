@@ -50,6 +50,7 @@ return [
      'updates_btn' => 'See All Updates',
      'read_more' => 'Read more',
      'view_all' => 'View All',
+     'view_less' => 'View Less',
      // Portfolio
      'gallery' => 'Portfolio',
      'gallery_portfolio' => 'Our Portfolio Gallery',

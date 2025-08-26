@@ -6,7 +6,7 @@
                 <th>#</th>
                 <th>Full name</th>
                 <th>Username</th>
-                <th>Phone</th>
+                <th>Phone Number</th>
                 <th>Email</th>
                 <th>Location</th>
                 <th>Role</th>
@@ -21,8 +21,8 @@
                 <td title="ID">{{ $n }}</td>
                 <td title="Full Name">{{ $item->name }}</td>
                 <td title="Username">{{ $item->username }}</td>
-                <td title="Phone Number">{{ $item->phone }}</td>
-                <td title="Email">{{ $item->email }}</td>
+                <td title="Phone Number"><a href="tel:{{ $item->phone }}">{{ $item->phone }}</a></td>
+                <td title="Email"><a href="mailto:{{ $item->email }}">{{ $item->email }}</a></td>
                 <td title="Location">{{ $item->location }}</td>
                 <td title="Role">
                     @if (!empty($item->role==1))

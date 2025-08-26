@@ -40,38 +40,38 @@
                     <input type="hidden" class="form-control" id="hidden_id" name="hidden_id" >
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
-                            <label for="">Name <span class="text-danger">*</span></label>
+                            <b for="">Full Name <span class="text-danger">*</span></b>
                             <div class="form-group">
                                 <input type="text" id="full_name" name="full_name" class="form-control" placeholder="Enter full name" required>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Username <span class="text-danger">*</span></label>
+                            <b for="">Username <span class="text-danger">*</span></b>
                             <div class="form-group">
                                 <input type="text" id="username" name="username" class="form-control" placeholder="Enter username" required>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Phone <span class="text-danger">*</span></label>
+                            <b for="">Phone Number <span class="text-danger">*</span></b>
                             <div class="form-group">
                                 <input type="number" id="phone" name="phone" class="form-control" placeholder="Enter phone number" min="0" required>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Email <span class="text-danger">*</span></label>
+                            <b for="">Email <span class="text-danger">*</span></b>
                             <div class="form-group">
                                 <input type="email" id="user_email" name="user_email" class="form-control" placeholder="Enter email" required>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <div class="row">
+                            <div class="row d-flex">
                                 <div class="col-8">
-                                    <label for="">Password <span class="text-danger">*</span></label>
+                                    <b for="">Password <span class="text-danger">*</span></b>
                                     <div class="form-group" id="show_hide_password">
                                         <input type="password" id="password" name="password" class="form-control" placeholder="Enter password">
                                     </div>
                                 </div>
-                                <div class="col-4 mt-5">
+                                <div class="col-4" style="margin-top:2rem !important">
                                     <div class="checkbox" id="show_hide_pwd">
                                         <input id="checkbox" type="checkbox">
                                         <label for="checkbox">Show</label>
@@ -81,23 +81,23 @@
                             <span class="text-danger" id="password-option">Note: Enter a password if you want to change it.</span>
                         </div>
                         <div class="col-md-12 col-sm-12">
-                            <label for="">Location <span class="text-danger">*</span></label>
+                            <b for="">Location/Address <span class="text-danger">*</span></b>
                             <div class="form-group">
                                 <input type="text" id="location" name="location" class="form-control" placeholder="Enter location" required>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Role <span class="text-danger">*</span></label>
+                            <b for="">Role <span class="text-danger">*</span></b>
                             <select name="user_role" id="user_role" class="form-control show-tick" required>
-                                <option>-- Select --</option>
+                                <option>~Select~</option>
                                 <option value="1">Admin</option>
                                 <option value="2">Member</option>
                             </select>
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Status <span class="text-danger">*</span></label>
+                            <b for="">Status <span class="text-danger">*</span></b>
                             <select name="user_status" id="user_status" class="form-control show-tick" required>
-                                <option>-- Select --</option>
+                                <option>~Select~</option>
                                 <option value="0">Active</option>
                                 <option value="1">Inactive</option>
                             </select>

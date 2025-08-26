@@ -1,24 +1,24 @@
 
 
-@extends('pos.layouts.app')
-<link rel="stylesheet" href="{{ asset('assets/plugins/jquery-datatable/dataTables.bootstrap4.min.css')}}">
+@extends('backend.layouts.app')
+<link rel="stylesheet" href="{{ asset('assets/backend/plugins/jquery-datatable/dataTables.bootstrap4.min.css')}}">
 @section('content')
 
 <section class="content contact">
     <div class="container-fluid">
 
-        @include('pos.layouts.header')
+        @include('backend.layouts.header')
 
         <div class="row clearfix">
             <div class="col-lg-12 col-sm-12">
                 <div class="card">
+                    
                     <div class="body">
-
                         <div id="getView">
-                            <img src="{{ asset('assets/loader.svg') }}" alt="">
+                            <img src="{{ asset('assets/backend/loader.svg') }}" alt="">
                         </div>
-
                     </div>
+
                 </div>
             </div>
         </div>
@@ -31,7 +31,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="title" id="largeModalLabel">Supplier </h4><strong class="text-danger float-right">Required *</strong>
+                <h4 class="title" id="largeModalLabel">Updates / Events </h4><strong class="text-danger float-right">Required *</strong>
             </div>
             <div class="modal-body">
 
@@ -39,45 +39,34 @@
                     @csrf
                     <input type="hidden" class="form-control" id="hidden_id" name="hidden_id" >
                     <div class="row">
-                        <div class="col-md-6 col-sm-12">
-                            <label for="">Name <span class="text-danger">*</span></label>
+                        <div class="col-md-12 col-sm-12">
+                            <b for="">Title <span class="text-danger">*</span></b>
                             <div class="form-group">
-                                <input type="text" id="name" name="name" class="form-control" placeholder="Enter warehouse" required>
+                                <input type="text" id="title" name="title" class="form-control" placeholder="Enter a title" required>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12">
+                            <b for="">Description <span class="text-danger">*</span></b>
+                            <div class="form-group">
+                                <textarea name="description" id="description" cols="30" rows="4" class="form-control" placeholder="Enter a description..." required></textarea>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Phone <span class="text-danger">*</span></label>
+                            <b for="">Attach file (jpg,jpeg,png)</b>
                             <div class="form-group">
-                                <input type="number" id="phone" name="phone" class="form-control" placeholder="Enter phone number" min="0" required>
+                                <input type="file" id="attachment" name="attachment" class="form-control" placeholder="Image* (jpg,jpeg,png)">
                             </div>
+                            <span class="text-danger" id="previewImage">
+                                Note: Attach image, if you want to change it.
+                            </span>
+                            {{-- <img id="previewImage" src="" alt="Attachment" width="200" class="d-none"> --}}
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Email <span class="text-danger">*</span></label>
-                            <div class="form-group">
-                                <input type="email" id="email" name="email" class="form-control" placeholder="Enter email" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-12">
-                            <label for="">Location <span class="text-danger">*</span></label>
-                            <div class="form-group">
-                                <input type="text" id="location" name="location" class="form-control" placeholder="Enter location" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-12">
-                            <label for="">Manager <span class="text-danger">*</span></label>
-                            <select name="user_id" id="user_id" class="form-control show-tick" required>
-                                <option>~Select~</option>
-                                @foreach ($users as $user)
-                                <option value="{{ $user->id }}">{{ $user->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-6 col-sm-12">
-                            <label for="">Status <span class="text-danger">*</span></label>
+                            <b for="">Status <span class="text-danger">*</span></b>
                             <select name="show_status" id="show_status" class="form-control show-tick" required>
                                 <option>~Select~</option>
-                                <option value="0">Opened</option>
-                                <option value="1">Closed</option>
+                                <option value="0">Active</option>
+                                <option value="1">Inactive</option>
                             </select>
                         </div>
                     </div>
@@ -102,7 +91,7 @@ $(document).ready(function () {
 function getView() {
     jQuery.ajax({
         type: "GET",
-        url: "{{ route('admin-supplier-view') }}",
+        url: "{{ route('admin-update-view') }}",
         dataType: 'html',
         cache: false,
         success: function (data) {
@@ -121,15 +110,15 @@ function closeModel(){
     $('#largeModal').modal('hide');
 }
 
-function deleteWarehouse(id){
-    var conf = confirm("Are you Sure you want to delete this supplier?");
+function deleteUpdate(id){
+    var conf = confirm("Are you Sure you want to delete?");
     if (!conf) {
         return;
     }
 
     jQuery.ajax({
             type: "GET",
-            url: "/admin/supplier-delete/"+id,
+            url: "/admin/update-delete/"+id,
             dataType: 'json',
             success: function (data) {
                 if (data.status == 200) {
@@ -145,28 +134,39 @@ function deleteWarehouse(id){
     });
 }
 
-function editWarehouse(id){
+
+$('#previewImage').hide();
+function editUpdate(id){
     document.getElementById('form').reset();
     $("#hidden_id").val("")
 
-    $("#submitBtn").html("Update");
     $('#largeModal').modal('show');
+    $("#submitBtn").html("Update");
+    $('#previewImage').show();
 
     jQuery.ajax({
         type: "GET",
-        url: "/admin/supplier-edit/"+id,
+        url: "/admin/update-edit/"+id,
         dataType: 'json',
         success: function (data) {
             $("#hidden_id").val(data.id)
 
             var rowData=data.data;
 
-            $("#name").val(rowData.name);
-            $("#phone").val(rowData.phone);
-            $("#email").val(rowData.email);
-            $("#location").val(rowData.location);
-            $("#user_id").val(rowData.manager);
-            $("#show_status").val(rowData.show_status);
+            $("#title").val(rowData.title);
+            $("#description").val(rowData.description);
+            $("#show_status").val(rowData.status);
+
+            $("#previewImage").attr("src", "/storage/" + rowData.attachment.replace("uploads/", ""));
+
+
+            if (rowData.attachment) {
+                $("#previewImage").attr("src", "/" + rowData.attachment);
+            } else {
+                $("#previewImage").attr("src", "");
+            }
+
+
 
             $("#submitBtn").html("Update");
         }
@@ -182,7 +182,7 @@ function save(e) {
 
     jQuery.ajax({
         type: "POST",
-        url: "{{ route('admin-supplier-save') }}",
+        url: "{{ route('admin-update-save') }}",
         data: formData,
         dataType: 'json',
         processData: false,

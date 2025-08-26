@@ -11,11 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('prayer_requests', function (Blueprint $table) {
-            
-            $table->unsignedInteger('status')->default(0)->after('message');
-            $table->unsignedInteger('archive')->default(0)->after('message');
-        });
+        if(Schema::hasTable('prayer_requests'))
+        {
+            Schema::table('prayer_requests', function (Blueprint $table) {
+                
+                if(!Schema::hasColumn('prayer_requests','status'))
+                {
+                    $table->unsignedInteger('status')->default(0)->after('message');
+                }
+
+                if(!Schema::hasColumn('prayers_requests','archive'))
+                {
+                    $table->unsignedInteger('archive')->default(0)->after('message');
+                }
+            });
+        }
     }
 
     /**
@@ -23,8 +33,16 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('prayer_requests', function (Blueprint $table) {
-            //
-        });
+        if (Schema::hasTable('prayer_requests')) {
+            Schema::table('prayer_requests', function (Blueprint $table) {
+                if (Schema::hasColumn('prayer_requests', 'status')) {
+                    $table->dropColumn('status');
+                }
+
+                if (Schema::hasColumn('prayer_requests', 'archive')) {
+                    $table->dropColumn('archive');
+                }
+            });
+        }
     }
 };

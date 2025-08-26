@@ -1,13 +1,13 @@
 
 
-@extends('pos.layouts.app')
-<link rel="stylesheet" href="{{ asset('assets/plugins/jquery-datatable/dataTables.bootstrap4.min.css')}}">
+@extends('backend.layouts.app')
+<link rel="stylesheet" href="{{ asset('assets/backend/plugins/jquery-datatable/dataTables.bootstrap4.min.css')}}">
 @section('content')
 
 <section class="content contact">
     <div class="container-fluid">
 
-        @include('pos.layouts.header')
+        @include('backend.layouts.header')
 
         <div class="row clearfix">
             <div class="col-lg-12 col-sm-12">
@@ -15,7 +15,7 @@
                     <div class="body">
 
                         <div id="getView">
-                            <img src="{{ asset('assets/loader.svg') }}" alt="">
+                            <img src="{{ asset('assets/backend/loader.svg') }}" alt="">
                         </div>
 
                     </div>
@@ -31,63 +31,48 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="title" id="largeModalLabel">Product </h4><strong class="text-danger float-right">Required *</strong>
+                <h4 class="title" id="largeModalLabel">Upload Book </h4><strong class="text-danger float-right">Required *</strong>
             </div>
             <div class="modal-body">
-
                 <form id="form" onsubmit="save(event)" enctype="form-data/multipart">
                     @csrf
                     <input type="hidden" class="form-control" id="hidden_id" name="hidden_id" >
                     <div class="row">
-                        <div class="col-md-6 col-sm-12">
-                            <label for="">Category <span class="text-danger">*</span></label>
-                            <select name="category_id" id="category_id" class="form-control show-tick" required>
-                                <option>-- Select --</option>
-                                @foreach ($categories as $category)
-                                <option value="{{ $category->id }}">{{ $category->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-6 col-sm-12">
-                            <label for="">Product <span class="text-danger">*</span></label>
+                        <div class="col-md-12 col-sm-12">
+                            <b for="">Title <span class="text-danger">*</span></b>
                             <div class="form-group">
-                                <input type="text" id="product" name="product" class="form-control" placeholder="Eg. Phone" required>
+                                <input type="text" id="title" name="title" class="form-control" placeholder="Enter book title or name" required>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Batch <span class="text-danger">*</span></label>
+                            <b for="">Selling Price <span class="text-danger">*</span></b>
                             <div class="form-group">
-                                <input type="text" id="batch" name="batch" class="form-control" placeholder="Eg. July 2023" required>
+                                <input type="number" id="selling_price" name="selling_price" class="form-control" placeholder="Enter book price" min="0" required>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Purchase Price <span class="text-danger">*</span></label>
+                            <b for="">Discount <span class="text-danger">*</span></b>
                             <div class="form-group">
-                                <input type="number" id="purchase_price" name="purchase_price" class="form-control" placeholder="Eg. 4500" min="0" required>
+                                <input type="number" id="discount" name="discount" class="form-control" placeholder="Enter discount" min="0" required>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12">
+                            <b for="">Description <span class="text-danger">*</span></b>
+                            <div class="form-group">
+                                <textarea name="description" id="description" cols="30" rows="" class="form-control" placeholder="Enter a description..." required></textarea>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Selling Price <span class="text-danger">*</span></label>
+                            <b for="">Cover book/Picture (jpg,jpeg,png)</b>
                             <div class="form-group">
-                                <input type="number" id="selling_price" name="selling_price" class="form-control" placeholder="Eg. 5000" min="0" required>
+                                <input type="file" id="attachment" name="attachment" class="form-control" placeholder="Image* (jpg,jpeg,png)">
                             </div>
+                            <img id="previewImage" src="" alt="Attachment" width="200">
                         </div>
                         <div class="col-md-6 col-sm-12">
-                            <label for="">Discount <span class="text-danger">*</span></label>
-                            <div class="form-group">
-                                <input type="number" id="discount" name="discount" class="form-control" placeholder="Eg. 10" min="0" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-12">
-                            <label for="">Stock <span class="text-danger">*</span></label>
-                            <div class="form-group">
-                                <input type="number" id="stock" name="stock" class="form-control" placeholder="Eg. 100" min="0" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-12">
-                            <label for="">Status <span class="text-danger">*</span></label>
-                            <select name="productStatus" id="productStatus" class="form-control show-tick" required>
-                                <option>-- Select --</option>
+                            <b for="">Status <span class="text-danger">*</span></b>
+                            <select name="book_status" id="book_status" class="form-control show-tick" required>
+                                <option>~Select~</option>
                                 <option value="0">Active</option>
                                 <option value="1">Inactive</option>
                             </select>
@@ -114,7 +99,7 @@ $(document).ready(function () {
 function getView() {
     jQuery.ajax({
         type: "GET",
-        url: "{{ route('admin-product-view') }}",
+        url: "{{ route('admin-upload-view') }}",
         dataType: 'html',
         cache: false,
         success: function (data) {
@@ -133,15 +118,15 @@ function closeModel(){
     $('#largeModal').modal('hide');
 }
 
-function deleteProduct(id){
-    var conf = confirm("Are you Sure you want to delete this product ?");
+function deleteUpload(id){
+    var conf = confirm("Are you Sure you want to delete ?");
     if (!conf) {
         return;
     }
 
     jQuery.ajax({
         type: "GET",
-        url: "/admin/product-delete/"+id,
+        url: "/admin/upload-delete/"+id,
         dataType: 'json',
         success: function (data) {
             if (data.status == 200) {
@@ -157,7 +142,7 @@ function deleteProduct(id){
     });
 }
 
-function editProduct(id){
+function editUpload(id){
     document.getElementById('form').reset();
     $("#hidden_id").val("")
 
@@ -166,7 +151,7 @@ function editProduct(id){
 
     jQuery.ajax({
         type: "GET",
-        url: "/admin/product-edit/"+id,
+        url: "/admin/upload-edit/"+id,
         dataType: 'json',
         success: function (data) {
             $("#hidden_id").val(data.id)
@@ -196,7 +181,7 @@ function save(e) {
 
     jQuery.ajax({
         type: "POST",
-        url: "{{ route('admin-product-save') }}",
+        url: "{{ route('admin-upload-save') }}",
         data: formData,
         dataType: 'json',
         processData: false,

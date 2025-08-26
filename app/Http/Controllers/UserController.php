@@ -19,7 +19,7 @@ class UserController extends Controller
         
         $data = [
                 'title' => 'NSUBILI MWAIPOPO-MINISTRY',
-                'header' => 'User',
+                'header' => 'Users',
             ];
 
         return view('backend.users.list', compact('data'));

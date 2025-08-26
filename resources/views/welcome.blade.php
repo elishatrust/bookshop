@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name') . ' | ' . str_replace('_', '-', app()->getLocale()) }}</title>
     <meta name="description" content="{{ config('app.name') }} is a faith-based organization dedicated to spiritual growth, community development, and Christ-centered outreach. Founded on the principles of love, service, and biblical truth, the ministry has grown into a vibrant community of believers committed to making a difference in people’s lives.">
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
@@ -312,43 +313,35 @@
             </div>
         </div>
         <div class="row justify-content-center">
-            {{-- <div class="col-lg-3 col-md-6 col-sm-12">
+            @foreach ($uploads as $item)
+            <div class="col-lg-3 col-md-6 col-sm-12">
                 <div class="service-card2">
                     <div class="box-content">
                         <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/docs/book2.png" alt="#">
+                            <div class="img1" style="width: 100%">
+                                @if ($item->attachment)
+                                    <img src="{{ Storage::url($item->attachment) }}" style="width:100%;height:250px" title="Awesome Image" alt="File">
+                                @else
+                                    <img src="{{ asset('assets/img/docs/holy_bible.jpg') }}" style="width:100%;height:250px" title="Awesome Image" alt="File">
+                                @endif
                             </div>
                         </div>
-                        <p class="box-title">Lorem ipsum dolor</p><hr>
-                        <span>Price : 20,000.0 TZS</span>
+                        <p class="box-title">
+                            {{ $item->title }}
+                        </p><hr>
+                        <span>Price : {{ number_format($item->selling_price,1) }} TZS</span>
                         <div class="justify-content-between d-flex mt-3">
                             <a class="buy-btn"
-                                href="https://wa.me/255653064129?text=Hello%2C%20I%20want%20to%20buy%3A%0A*Ballast*%0A*Price%3A*%20Sh30%2C000.00%0A*URL%3A*%20{{ urlencode(url('/')) }}" 
-                                onclick=" return confirmAction()"
+                                href="https://wa.me/255653064129?text={{ urlencode("Hello, I want to buy:\n*{$item->title}*\n*Price:* Sh".number_format($item->selling_price, 0, ',', '.')."\n*URL:* ".url('/')) }}" 
+                                onclick="return confirmAction()"
                                 target="_blank">
                                 @lang('messages.buy_via_whatsapp')
                             </a>
                         </div>
                     </div>
                 </div>
-            </div> --}}
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="service-card2">
-                    <div class="box-content">
-                        <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/docs/book3.png" alt="#">
-                            </div>
-                        </div>
-                        <p class="box-title">Lorem ipsum dolor</p><hr>
-                        <span>Price : 20,000.0 TZS</span>
-                        <div class="justify-content-between d-flex mt-3">
-                            <a class="buy-btn">@lang('messages.buy_via_whatsapp')</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </div>                
+            @endforeach
         </div>
     </div>
 </section>
@@ -405,100 +398,103 @@
     </div>
     <div class="container-fluid px-4">
         <div class="row align-items-center">
+            @foreach ($updates as $item)                
             <div class="col-lg-3 col-md-6 col-sm-12">
                 <div class="service-card2">
                     <div class="box-content pt-2">
                         <div class="img-box2">
                             <div class="img1">
-                                <img src="assets/img/project/project_1.png" alt="gallery image">
+                                @if ($item->attachment)
+                                    <img src="{{ Storage::url($item->attachment) }}" style="width:100%;height:350px" title="Awesome Image" alt="File">
+                                @else
+                                    <img src="{{ asset('assets/img/docs/holy_bible.jpg') }}" style="width:100%;height:350px" title="Awesome Image" alt="File">
+                                @endif
                             </div>
                         </div>
                         <h3 class="box-title">
-                            <a href="#">Lorem ipsum dolor, sit amet consectetur adipisicing elit.</a>
+                            <a href="#">
+                                {{ $item->title }}
+                            </a>
                         </h3>
                         <div class="justify-content-between d-flex mt-3">
                             <a class="link-btn style3 read-more">@lang('messages.read_more')
                                 <div class="tooltip">
-                                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Modi maxime labore officiis, vel minus ipsa totam incidunt esse, illo consequatur assumenda! Tempora ad, libero voluptate temporibus doloremque quidem distinctio a? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Modi maxime labore officiis, vel minus ipsa totam incidunt esse, illo consequatur assumenda! Tempora ad, libero voluptate temporibus doloremque quidem distinctio a?
+                                    {{ $item->description }}
                                 </div>
                             </a>
-                            <a href="#" class="link-btn style3 read-more">01/01/2020</a>
+                            <a href="#" class="link-btn style3 read-more">
+                                {{ \Carbon\Carbon::parse($item->created_at)->diffForHumans() }}
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="service-card2">
-                    <div class="box-content pt-2">
-                        <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/project/project_2.png" alt="gallery image">
-                            </div>
-                        </div>
-                        <h3 class="box-title">
-                            <a href="#">Lorem ipsum dolor, sit amet consectetur adipisicing elit.</a>
-                        </h3>
-                        <div class="justify-content-between d-flex mt-3">
-                            <a class="link-btn style3 read-more">@lang('messages.read_more')
-                                <div class="tooltip">
-                                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Modi maxime labore officiis, vel minus ipsa totam incidunt esse, illo consequatur assumenda! Tempora ad, libero voluptate temporibus doloremque quidem distinctio a? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Modi maxime labore officiis, vel minus ipsa totam incidunt esse, illo consequatur assumenda! Tempora ad, libero voluptate temporibus doloremque quidem distinctio a?
-                                </div>
-                            </a>
-                            <a href="#" class="link-btn style3 read-more">01/01/2020</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="service-card2">
-                    <div class="box-content pt-2">
-                        <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/project/project_4.png" alt="gallery image">
-                            </div>
-                        </div>
-                        <h3 class="box-title">
-                            <a href="#">Lorem ipsum dolor, sit amet consectetur adipisicing elit.</a>
-                        </h3>
-                        <div class="justify-content-between d-flex mt-3">
-                            <a class="link-btn style3 read-more">@lang('messages.read_more')
-                                <div class="tooltip">
-                                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Modi maxime labore officiis, vel minus ipsa totam incidunt esse, illo consequatur assumenda! Tempora ad, libero voluptate temporibus doloremque quidem distinctio a? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Modi maxime labore officiis, vel minus ipsa totam incidunt esse, illo consequatur assumenda! Tempora ad, libero voluptate temporibus doloremque quidem distinctio a?
-                                </div>
-                            </a>
-                            <a href="#" class="link-btn style3 read-more">01/01/2020</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <div class="service-card2">
-                    <div class="box-content pt-2">
-                        <div class="img-box2">
-                            <div class="img1">
-                                <img src="assets/img/project/project_4.png" alt="gallery image">
-                            </div>
-                        </div>
-                        <h3 class="box-title">
-                            <a href="#">Lorem ipsum dolor, sit amet consectetur adipisicing elit.</a>
-                        </h3>
-                        <div class="justify-content-between d-flex mt-3">
-                            <a class="link-btn style3 read-more">@lang('messages.read_more')
-                                <div class="tooltip">
-                                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Modi maxime labore officiis, vel minus ipsa totam incidunt esse, illo consequatur assumenda! Tempora ad, libero voluptate temporibus doloremque quidem distinctio a? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Modi maxime labore officiis, vel minus ipsa totam incidunt esse, illo consequatur assumenda! Tempora ad, libero voluptate temporibus doloremque quidem distinctio a?
-                                </div>
-                            </a>
-                            <a href="#" class="text-white">01/01/2020</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            @endforeach
         </div>
     </div>
-    <div class="justify-content-center text-center mt-5" style="cursor:pointer;">
+    {{-- <div id="viewMore" class="justify-content-center text-center mt-5" style="cursor:pointer;">
         <a class="link-btn style3 fs-5">@lang('messages.view_all')<i class="fas fa-list ms-3 fw-5"></i>
         </a>
     </div>
+
+    <div id="viewLess" class="justify-content-center text-center mt-5" style="cursor:pointer;">
+        <a class="link-btn style3 fs-5">@lang('messages.view_all')<i class="fas fa-list ms-3 fw-5"></i>
+        </a>
+    </div> --}}
+
+    
+
+<div class="row">
+    @foreach($updates as $update)
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>{{ $update->title }}</h5>
+                    <p>{{ Str::limit($update->description, 100) }}</p>
+                    <a href="{{ Storage::url($update->attachment) }}" target="_blank">View File</a>
+                </div>
+            </div>
+        </div>
+    @endforeach
+</div>
+
+    <div class="justify-content-center text-center mt-5">
+        @if(!$viewAll)
+            <a class="link-btn style3 fs-5" 
+               href="{{ url()->current() }}?view=all">
+                @lang('messages.view_all') 
+                <i class="fas fa-angle-down ms-3 fw-5"></i>
+            </a>
+        @else
+            <a class="link-btn style3 fs-5" 
+               href="{{ url()->current() }}">
+                @lang('messages.view_less') 
+                <i class="fas fa-angle-up ms-3 fw-5"></i>
+            </a>
+        @endif
+    </div>
+
+
+    <div id="viewMore" class="justify-content-center text-center mt-5" style="cursor:pointer; display:block;">
+        <a class="link-btn style3 fs-5">
+            @lang('messages.view_all') 
+            <i class="fas fa-angle-down ms-3 fw-5"></i>
+        </a>
+    </div>
+    
+    <div id="extraContent" style="display:none;">
+        <p>This is extra content that shows when you click View More.</p>
+    </div>
+    
+    <div id="viewLess" class="justify-content-center text-center mt-5" style="cursor:pointer; display:none;">
+        <a class="link-btn style3 fs-5">
+            @lang('messages.view_less') 
+            <i class="fas fa-angle-up ms-3 fw-5"></i>
+        </a>
+    </div>
+    
+
+    
 </section>
 
 <section id="contacts" class="cta-area-1 text-xl-start text-center background-image" data-overlay="black" data-opacity="8" style="background-image: url('assets/img/project/meetings-bg.jpg');">
@@ -621,7 +617,7 @@
                                 <li><a href="#resources">@lang('messages.resource')</a></li>
                                 <li><a href="#events">@lang('messages.event')</a></li>
                                 <li><a href="#contacts">@lang('messages.contact')</a></li>
-                                <li><a href="{{ route('login') }}">@lang('messages.staff')</a></li>
+                                <li><a href="{{ route('login') }}" target="_blank">@lang('messages.staff')</a></li>
                             </ul>
                         </div>
                     </div>
@@ -700,11 +696,24 @@
     $(document).ready(function() {
         log_visitor();
         count_visitor();
+
+        $("#viewMore").click(function () {
+            $("#extraContent").slideDown();
+            $("#viewMore").hide();
+            $("#viewLess").show();
+        });
+
+        $("#viewLess").click(function () {
+            $("#extraContent").slideUp();
+            $("#viewLess").hide();
+            $("#viewMore").show();
+        });
     });
 
     function confirmAction() {
         return confirm("Are you sure you want to perform this action?");
     }
+
     /*====== Countdown Timer ======*/
     function log_visitor(){            
         $.ajax({

@@ -4,8 +4,8 @@
         <thead>
             <tr>
                 <th>#</th>
-                <th>Name</th>
-                <th>Phone</th>
+                <th>Full Name</th>
+                <th>Phone Number</th>
                 <th>Message</th>
                 <th>Date/Time</th>
                 {{-- <th>Status</th> --}}
@@ -18,8 +18,8 @@
             <tr>
                 <td title="ID">{{ $n }}</td>
                 <td title="Full Name">{{ $item->full_name }}</td>
-                <td title="Phone Number">{{ $item->phone_number }}</td>
-                <td title="Message">{{ \Illuminate\Support\Str::words($item->message, 5, '...') }}</td>
+                <td title="Phone Number"><a href="tel:{{ $item->phone_number }}">{{ $item->phone_number }}</a></td>
+                <td title="Message">{{ \Illuminate\Support\Str::words($item->message, 7, '...') }}</td>
                 <td title="Date/Time">{{ \Carbon\Carbon::parse($item->created_at)->format('d-m-Y h:i A') }}</td>
                 {{-- <td title="Status">
                     @if (!empty($item->status==0))

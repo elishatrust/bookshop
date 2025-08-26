@@ -24,15 +24,12 @@
     <div class="container">
         <div class="col-md-12 content-center">
             <div class="row">
-                <div class="col-lg-6 col-md-12">
+                <div class="col-lg-6 col-sm-12 offset-lg-3 justify-content-center">
                     <div class="company_detail">
-                        <h4 class="logo"><img src="{{ url('assets/img/icon/logo-new.png') }}" style="width: 100%;" alt="Nsubili Ministry"></h4>
-                        <div class="footer12 text-uppercase text-center">
-                            <hr><h4>Welcome to Your Account</h4>
-                        </div>
+                        <img src="{{ url('assets/img/icon/logo-new.png') }}" style="width:350px" alt="Nsubili Ministry">
+                        <hr>
                     </div>
-                </div>
-                <div class="col-lg-5 col-md-12 offset-lg-1">
+                    <br>
                     <div class="card-plain">
                         <div class="header">
                             <h5>{{ $data['header'] }}</h5>

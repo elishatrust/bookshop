@@ -2,14 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Prayers;
 use App\Models\Updates;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Hash;
 
 class UpdateController extends Controller
 {
@@ -37,94 +34,81 @@ class UpdateController extends Controller
             return view('backend.updates.list_view', compact('data'));
     }
 
-    // public function saveUpdate(Request $request)
-    // {
-    //     try {
+    public function saveUpdate(Request $request)
+    {
+        try {
 
-    //         $request->validate([
-    //             'full_name' => 'required|string|max:255',
-    //             'username' => 'required|string|max:255',
-    //             'user_email' => 'required|email',
-    //             'location' => 'required|string|max:255',
-    //             'password' => 'nullable|string|min:3',
-    //             'phone' => 'required|digits:10',
-    //             'user_role' => 'required|string',
-    //             'user_status' => 'required|in:0,1',
-    //             'hidden_id' => 'nullable',
-    //         ]);  
+            $request->validate([
+                'title'       => 'required|string|max:255',
+                'description' => 'required|string',
+                'attachment'  => 'nullable|file|mimes:jpg,jpeg,png|max:2048',
+                'show_status' => 'required|in:0,1',
+                'hidden_id'   => 'nullable',
+            ]);
 
-    //         DB::beginTransaction();
+            DB::beginTransaction();
 
-    //         $hidden_id = $request->input('hidden_id');
-    //         $full_name = $request->input('full_name');
-    //         $username = $request->input('username');
-    //         $phone = $request->input('phone');
-    //         $email = $request->input('user_email');
-    //         $location = $request->input('location');
-    //         $password = $request->input('password');
-    //         $role = $request->input('user_role');
-    //         $user_status = $request->input('user_status');
-    //         $user_id = Auth::user()->id;   
+            $hidden_id   = $request->input('hidden_id');
+            $title       = $request->input('title');
+            $description = $request->input('description');
+            $show_status = $request->input('show_status');
+            $user_id     = Auth::id();
+            $attachment  = null;
 
-    //         if(empty($hidden_id)):
-    //             $saveData = [
-    //                 'name' => $full_name,
-    //                 'username' => $username,
-    //                 'phone' => $phone,
-    //                 'email' => $email,
-    //                 'location' => $location,
-    //                 'role' => $role,
-    //                 'password' => Hash::make($password),
-    //                 'status' => $user_status,
-    //                 'created_by' => $user_id,
-    //                 'updated_by' => $user_id,
-    //                 'created_at' => now(),
-    //                 'updated_at' => now(),
-    //             ];
+            if ($request->hasFile('attachment')) {
+                $attachment = $request->file('attachment')->store('uploads/updates', 'public');
+            }
 
-    //             ## Save data
-    //             DB::table('users')->insertGetId($saveData);
-    //             $message='User saved successfully';
+            if (empty($hidden_id)) :
+                $data = Updates::create([
+                    'title'       => $title,
+                    'description' => $description,
+                    'attachment'  => $attachment,
+                    'status'      => $show_status,
+                    'created_by'  => $user_id,
+                    'updated_by'  => $user_id,
+                ]);
+    
+                $message = 'Update saved successfully';
 
-    //         else:
+            else:
 
-    //             // if($password==null)$password=$password : Hash::make($password);
-    //             $saveData = [
-    //                 'name' => $full_name,
-    //                 'username' => $username,
-    //                 'phone' => $phone,
-    //                 'email' => $email,
-    //                 // 'password' => Hash::make($password),
-    //                 'location' => $location,
-    //                 'role' => $role,
-    //                 'status' => $user_status,
-    //                 'updated_by' => $user_id,
-    //             ];
+                $id = Crypt::decrypt($hidden_id);
+                $updateData = [
+                    'title'       => $title,
+                    'description' => $description,
+                    'status'      => $show_status,
+                    'updated_by'  => $user_id,
+                    'updated_at'  => now(),
+                ];
+    
+                if ($attachment) {
+                    $updateData['attachment'] = $attachment;
+                }
+    
+                $affected = Updates::where(['id' => $id, 'archive' => 0])->update($updateData);
+    
+                if (!$affected) {
+                    throw new \Exception("Record not found or archived");
+                }
+    
+                $message = 'Update modified successfully';
+    
+            endif;
 
-    //             $condition=[
-    //                 'id'=>Crypt::decrypt($hidden_id),
-    //                 'archive'=>0
-    //             ];
+            DB::commit();
 
-    //             ## Save data
-    //             DB::table('users')->where($condition)->update($saveData);
-    //             $message='Updated successfully';
+            return response()->json(['status' => 200, 'message' => $message]);
+        } catch (\Exception $e) {
+            DB::rollback();
 
-    //         endif;
-
-    //         DB::commit();
-
-    //         return response()->json(['status' => 200, 'message' => $message]);
-    //     } catch (\Exception $e) {
-    //         DB::rollback();
-
-    //         return response()->json(['status' => 500, 'message' => $e->getMessage()]);
-    //     }
-    // }
+            return response()->json(['status' => 500, 'message' => $e->getMessage()]);
+        }
+    }
 
     public function editUpdate($id)
     {
-        $data = Prayers::findOrFail($id);
+        $data = Updates::findOrFail($id);
 
         return response()->json(['data'=>$data, 'id'=>Crypt::encrypt($id)]);
     }
@@ -132,7 +116,7 @@ class UpdateController extends Controller
     public function deleteUpdate($id)
     {
         try {
-            $data = Updates::where('id', '=', $id)->update(['archive' => 1]);
+            $data = Updates::where('id', $id)->update(['archive' => 1]);
 
             if($data)
             {

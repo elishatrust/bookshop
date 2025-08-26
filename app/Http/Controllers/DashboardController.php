@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Orders;
+use App\Models\Prayers;
+use App\Models\Updates;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Support\Facades\Auth;
@@ -23,13 +26,17 @@ class DashboardController extends Controller
 
         if ($userRole == '1') 
         {
-            $user = User::where('archive','=',0)->count();
-            // $inactiveUser = User::getCountableInactive();
-            // $product = ProductModel::getCountable();
-            // $category = CategoryModel::getCountable();
-            // $warehouse = WarehouseModel::getCountable();
-            // $sales = SaleModel::getCountable();    
-            return view('backend.dashboard.admin_dashboard', compact('data','user'));
+
+            $prayer_requests = Prayers::query()
+                ->where('archive', 0)
+                ->orderBy('id', 'desc')
+                ->limit(5)
+                ->get();
+            $users = User::where('archive','=',0)->count();
+            $prayers = Prayers::where('archive','=',0)->count();
+            $updates = Updates::where('archive','=',0)->count();
+            $orders = Updates::where('archive','=',0)->count();
+            return view('backend.dashboard.admin_dashboard', compact('data','prayer_requests','users','prayers','updates','orders'));
         } 
         elseif ($userRole == '2') 
         {

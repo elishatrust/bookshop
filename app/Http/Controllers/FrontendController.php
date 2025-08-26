@@ -5,12 +5,43 @@ namespace App\Http\Controllers;
 
 use App\Models\Prayers;
 use App\Models\SiteVisitor;
+use App\Models\Updates;
+use App\Models\Uploads;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class FrontendController extends Controller
 {
     
+    public function welcome(Request $request)
+    {
+        // $updates = Updates::query()
+        //     ->where('archive', '=', 0)
+        //     ->orderBy('id', 'desc')
+        //     ->limit(4)
+        //     ->get();
+
+        $viewAll = $request->query('view') === 'all';
+
+        $updates = Updates::query()
+            ->where('archive', 0)
+            ->orderBy('id', 'desc');
+    
+        if (!$viewAll) {
+            $updates->limit(4);
+        }
+    
+        $updates = $updates->get();
+            
+            
+
+        $uploads = Uploads::query()
+            ->where('archive', '=', 0)
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('welcome', compact('uploads','updates','viewAll'));
+    }
     public function log_visit(Request $request)
     {
         $ipAddress = $request->ip();

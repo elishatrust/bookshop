@@ -214,7 +214,7 @@
 </aside>
 
 <aside class="right_menu">
-    <div id="leftsidebar" class="sidebar">
+    <div id="leftsidebar" class="sidebar" style="background: #-0e1827 !important;">
         <div class="menu">
             <ul class="list">
                 <li>
@@ -248,17 +248,17 @@
                     </a>
                 </li>
                 <li class=" @if (Request::segment(2) == 'update') active open @endif ">
-                    <a href="{{ route('admin-update-events') }}">
+                    <a href="{{ route('admin-update') }}">
                         <i class="zmdi zmdi-book-image"></i><span>Updates/Events</span>
                     </a>
                 </li>
-                <li class=" @if (Request::segment(2) == 'books') active open @endif ">
-                    <a href="{{ route('admin-book-uploads') }}">
+                <li class=" @if (Request::segment(2) == 'upload') active open @endif ">
+                    <a href="{{ route('admin-upload') }}">
                         <i class="zmdi zmdi-city-alt"></i><span>Upload Books</span>
                     </a>
                 </li> 
-                <li class=" @if (Request::segment(2) == 'orders') active open @endif ">
-                    <a href="{{ route('admin-book-orders') }}">
+                <li class=" @if (Request::segment(2) == 'order') active open @endif ">
+                    <a href="{{ route('admin-order') }}">
                         <i class="zmdi zmdi-shopping-cart"></i><span>Book Orders</span>
                     </a>
                 </li> 
@@ -283,7 +283,7 @@
 
         jQuery.ajax({
             type: "GET",
-            url: "{wee{ routeqwee('user_data') }}",
+            url: "{{ route('user_data') }}",
             success: function(data) {
                 var user = data.data;
                 $("#name").html(user.name);
